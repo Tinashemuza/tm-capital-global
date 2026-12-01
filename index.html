@@ -135,6 +135,30 @@
     @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:24px}.logo-visual{min-height:0;padding:8px 0 28px}.logo-frame{width:min(100%,520px);margin:auto;transform:none}.hero-label{bottom:0}}
     @media(max-width:560px){.nav{height:72px}.brandmark{width:40px;height:40px}.brand-copy{font-size:13px}.brand small{font-size:8px;letter-spacing:.16em}.hero{padding:60px 0 54px}h1{font-size:clamp(40px,11vw,54px)}.logo-frame{border-radius:5px}.hero-label{font-size:8px;letter-spacing:.3em}}
 
+  
+    .mentorship-section{background:radial-gradient(ellipse at 50% 0,rgba(217,164,65,.11),transparent 48%),#0b0d10}
+    .mentorship-section .section-head{text-align:center;max-width:800px;margin:0 auto 38px}
+    .mentorship-section .section-head p{margin:12px auto;color:var(--muted)}
+    .mentorship-slogan{color:var(--gold2);font-size:13px;letter-spacing:.12em;margin-top:12px}
+    .mentorship-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+    .mentor-card{position:relative;background:linear-gradient(145deg,#17191d,#101216);border:1px solid var(--line);padding:30px 25px;border-radius:8px;display:flex;flex-direction:column;min-width:0}
+    .mentor-card.featured{border-color:rgba(244,210,138,.75);box-shadow:0 12px 40px rgba(217,164,65,.10)}
+    .mentor-level{font-size:10px;letter-spacing:.18em;color:var(--gold2);font-weight:800}
+    .mentor-card h3{font-size:21px;line-height:1.25;margin:14px 0 8px}
+    .mentor-price{font-size:38px;font-weight:850;color:#f4d28a;letter-spacing:-.04em;margin:4px 0 10px}
+    .mentor-price small{font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:700}
+    .mentor-card p{color:var(--muted);font-size:13px;min-height:62px}
+    .mentor-card ul{padding-left:18px;margin:8px 0 24px;color:#ddd;font-size:13px;line-height:1.9;flex:1}
+    .mentor-card li::marker{color:var(--gold2)}
+    .mentor-card .btn{width:100%;margin-top:auto;text-align:center}
+    .mentor-badge{position:absolute;right:15px;top:14px;font-size:8px;letter-spacing:.12em;color:#17120a;background:linear-gradient(135deg,#f2d18c,#c58a2b);padding:5px 8px;border-radius:2px;font-weight:900}
+    .mentorship-note{max-width:900px;margin:26px auto 0;padding:22px 25px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:6px}
+    .mentorship-note strong{color:var(--gold2)}
+    .mentorship-note p{font-size:13px;color:var(--muted);margin:8px 0 0}
+    .mentorship-note .disclaimer{font-size:11px}
+    @media(max-width:850px){.mentorship-grid{grid-template-columns:1fr 1fr}.mentor-card:last-child{grid-column:1/-1}}
+    @media(max-width:560px){.mentorship-grid{grid-template-columns:1fr}.mentor-card:last-child{grid-column:auto}.mentor-card p{min-height:0}.mentor-badge{position:static;align-self:flex-start;margin-bottom:8px}}
+
   </style>
 </head>
 <body>
@@ -147,7 +171,7 @@
       </a>
       <nav id="nav">
         <a href="#home">Home</a><a href="#about">About</a><a href="#trading">TM_Capital</a>
-        <a href="#academy">Academy</a><a href="/student-portal.html">Student Portal</a><a href="#resources">Resources</a><a href="#contact">Contact</a>
+        <a href="#academy">Academy</a><a href="#mentorship">Mentorship</a><a href="/student-portal.html">Student Portal</a><a href="#resources">Resources</a><a href="#contact">Contact</a>
       </nav>
       <a class="btn primary" href="/student-portal.html">Student Portal <span>→</span></a>
       <button class="menu" id="menu" aria-label="Open navigation">☰</button>
@@ -237,6 +261,46 @@
         </div>
       </div>
     </section>
+    <section id="mentorship" class="mentorship-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Guidance beyond the classroom</div>
+          <h2>4everTRADERS <span style="color:var(--gold2)">Mentorship</span></h2>
+          <p>Move beyond learning. Develop your trading process with structured guidance, practical feedback and a focus on disciplined decision-making.</p>
+          <div class="mentorship-slogan">Learn. Practise. Get Guided. Grow.</div>
+        </div>
+        <div class="mentorship-grid">
+          <article class="mentor-card">
+            <div class="mentor-level">01 · FOUNDATION</div><h3>Starter Mentorship</h3>
+            <div class="mentor-price">$30 <small>USD</small></div>
+            <p>Build a stronger foundation in markets and responsible trading practices.</p>
+            <ul><li>Group mentorship sessions</li><li>Trading foundations and market structure</li><li>Risk-management guidance</li><li>Introductory learning activities</li></ul>
+            <a class="btn" href="#contact" data-mentorship="Starter Mentorship">Apply for Starter</a>
+          </article>
+          <article class="mentor-card featured">
+            <div class="mentor-badge">POPULAR PATHWAY</div>
+            <div class="mentor-level">02 · DEVELOPMENT</div><h3>Professional Mentorship</h3>
+            <div class="mentor-price">$75 <small>USD</small></div>
+            <p>Develop and review a structured trading approach with guided practice.</p>
+            <ul><li>Group mentorship sessions</li><li>Strategy development guidance</li><li>Chart and trade reviews</li><li>Practical assignments and feedback</li></ul>
+            <a class="btn primary" href="#contact" data-mentorship="Professional Mentorship">Apply for Professional</a>
+          </article>
+          <article class="mentor-card">
+            <div class="mentor-level">03 · PERSONAL GUIDANCE</div><h3>Premium 1-on-1 Mentorship</h3>
+            <div class="mentor-price">$150 <small>USD</small></div>
+            <p>Receive more personalised guidance aligned with your learning objectives.</p>
+            <ul><li>Individual mentorship sessions</li><li>Personalised feedback and reviews</li><li>Trading-plan and journal guidance</li><li>Individual progress reviews</li></ul>
+            <a class="btn" href="#contact" data-mentorship="Premium 1-on-1 Mentorship">Apply for Premium</a>
+          </article>
+        </div>
+        <div class="mentorship-note">
+          <strong>How enrolment works</strong>
+          <p>Choose a programme and submit an enquiry. The Academy team will contact you with the programme schedule, duration, confirmed fee details and payment instructions. Access is arranged after application review and payment confirmation.</p>
+          <p class="disclaimer">Mentorship is educational and does not provide investment advice, trade signals or guaranteed profits. Trading involves risk and losses are possible.</p>
+        </div>
+      </div>
+    </section>
+
 
     <section>
       <div class="wrap">
@@ -301,6 +365,23 @@
     menu.addEventListener('click', () => nav.classList.toggle('open'));
     nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.querySelectorAll('[data-mentorship]').forEach(link => {
+      link.addEventListener('click', () => {
+        const interest = document.querySelector('#contactForm select[name="interest"]');
+        if (interest) {
+          let option = Array.from(interest.options).find(o => o.text.trim() === 'Mentorship programme');
+          if (!option) {
+            option = document.createElement('option');
+            option.textContent = 'Mentorship programme';
+            interest.appendChild(option);
+          }
+          interest.value = 'Mentorship programme';
+        }
+        const message = document.querySelector('#contactForm textarea[name="message"]');
+        if (message) message.value = 'I would like to enquire about: ' + link.dataset.mentorship + '. Please send me the programme schedule, duration and payment instructions.';
+      });
+    });
     document.getElementById('contactForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const d = new FormData(this);
