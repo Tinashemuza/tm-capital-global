@@ -136,6 +136,16 @@
     @media(max-width:560px){.nav{height:72px}.brandmark{width:40px;height:40px}.brand-copy{font-size:13px}.brand small{font-size:8px;letter-spacing:.16em}.hero{padding:60px 0 54px}h1{font-size:clamp(40px,11vw,54px)}.logo-frame{border-radius:5px}.hero-label{font-size:8px;letter-spacing:.3em}}
 
   
+    .mentorship-banner{margin-top:22px;padding:25px 30px;display:flex;align-items:center;justify-content:space-between;gap:22px;border:1px solid rgba(217,164,65,.38);background:radial-gradient(ellipse at 90% 50%,rgba(217,164,65,.13),transparent 40%),linear-gradient(110deg,#17140f,#101114 65%,#17130c);transition:.2s}
+    .mentorship-banner:hover{border-color:var(--gold2);transform:translateY(-2px)}
+    .mentorship-banner-copy{display:grid;gap:5px}
+    .mentorship-banner-tag{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);font-weight:850}
+    .mentorship-banner strong{font-size:clamp(18px,2.2vw,25px);line-height:1.3}
+    .mentorship-banner strong span{color:var(--gold2)}
+    .mentorship-banner small{font-size:13px;color:var(--muted)}
+    .mentorship-banner-action{white-space:nowrap;color:var(--gold2);font-size:13px;font-weight:800}
+    .mentorship-banner-action b{font-size:19px;margin-left:8px}
+    @media(max-width:650px){.mentorship-banner{align-items:flex-start;flex-direction:column;padding:23px}.mentorship-banner-action{margin-top:2px}}
     .mentorship-section{background:radial-gradient(ellipse at 50% 0,rgba(217,164,65,.11),transparent 48%),#0b0d10}
     .mentorship-section .section-head{text-align:center;max-width:800px;margin:0 auto 38px}
     .mentorship-section .section-head p{margin:12px auto;color:var(--muted)}
@@ -221,6 +231,14 @@
             <a class="textlink" href="#academy">Explore the Academy <span>→</span></a>
           </article>
         </div>
+        <a class="mentorship-banner" href="#mentorship">
+          <span class="mentorship-banner-copy">
+            <span class="mentorship-banner-tag">Personal guidance · Practical development</span>
+            <strong>Take the next step with <span>4everTRADERS Mentorship</span></strong>
+            <small>Structured support, practical feedback and a more disciplined trading process.</small>
+          </span>
+          <span class="mentorship-banner-action">Explore mentorship <b>→</b></span>
+        </a>
       </div>
     </section>
 
