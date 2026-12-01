@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0c">
+<title>Admin Dashboard | 4everTRADERS Academy</title>
+<style>
+:root{--bg:#08090b;--panel:#12151a;--panel2:#0d1014;--gold:#d9a441;--gold2:#f4d28a;--text:#f4f2ed;--muted:#a9a9a7;--line:rgba(217,164,65,.24);--green:#43c58a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,rgba(217,164,65,.10),transparent 35%),var(--bg);color:var(--text);font:14px/1.55 Inter,system-ui,Segoe UI,sans-serif}
+a{color:var(--gold2);text-decoration:none}.wrap{width:min(1280px,calc(100% - 32px));margin:auto}
+header{border-bottom:1px solid #29251d;background:rgba(8,9,11,.94);position:sticky;top:0;z-index:5}
+.head{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:850;letter-spacing:.06em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em}
+button,.btn{cursor:pointer;border:1px solid var(--line);background:#191b1f;color:var(--text);padding:10px 14px;border-radius:5px;font-weight:700}
+button.primary,.btn.primary{background:linear-gradient(135deg,#f2d18c,#c58a2b);color:#17120a;border:0}
+button.danger{border-color:#703b3b;color:#ffaaaa}button:disabled{opacity:.55;cursor:wait}
+main{padding:30px 0 70px}.eyebrow{color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:8px 0}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}
+.muted{color:var(--muted)}.notice{padding:12px 14px;border:1px solid var(--line);border-radius:6px;color:var(--gold2);margin:14px 0;white-space:pre-wrap}
+.error{color:#ffaaaa;border-color:#713c3c}.success{color:#8ce0b5;border-color:#28684a}.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.card,.panel{background:rgba(18,21,26,.96);border:1px solid var(--line);border-radius:8px;padding:18px}
+.metric{font-size:28px;font-weight:850;color:var(--gold2);line-height:1.2}.metric-label{color:var(--muted);font-size:12px;margin-top:6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px}.tabs button.active{background:linear-gradient(135deg,#f2d18c,#c58a2b);color:#17120a;border:0}
+.two{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.5fr);gap:16px}
+.field{margin:11px 0}.field label{display:block;color:#d8d3c8;font-size:12px;margin-bottom:5px}
+input,textarea,select{width:100%;padding:11px 12px;background:#090b0e;border:1px solid #39342a;color:white;border-radius:5px;font:inherit}
+textarea{min-height:90px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:10px;border-bottom:1px solid #2a2b2d;vertical-align:top}th{color:var(--gold2);font-size:12px}td{font-size:13px}
+.badge{display:inline-block;border:1px solid var(--line);padding:2px 8px;border-radius:30px;font-size:11px;color:var(--gold2)}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #3c3528;border-radius:6px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.small{font-size:11px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.head{align-items:flex-start;padding:12px 0}.card,.panel{padding:14px}.tabs button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap head"><div class="brand">4everTRADERS Academy<small>ADMINISTRATION • LEARN → TRADE → EARN</small></div><div class="row" style="flex:0 1 auto"><a href="student-portal.html">Student portal</a><button id="logoutBtn">Sign out</button></div></div></header>
+<main class="wrap">
+  <div class="eyebrow">Academy control centre</div><h1>Administrator Dashboard</h1>
+  <p class="muted">Manage the course catalogue, curriculum structure and student learning activity.</p>
+  <div id="notice" class="notice hidden" role="status" aria-live="polite"></div>
+  <section id="loading" class="panel">Checking your administrator access…</section>
+  <section id="app" class="hidden">
+    <div class="grid">
+      <article class="card"><div class="metric" id="metricCourses">—</div><div class="metric-label">Published courses</div></article>
+      <article class="card"><div class="metric" id="metricStudents">—</div><div class="metric-label">Student profiles</div></article>
+      <article class="card"><div class="metric" id="metricEnrollments">—</div><div class="metric-label">Active enrolments</div></article>
+      <article class="card"><div class="metric" id="metricLessons">—</div><div class="metric-label">Lessons created</div></article>
+    </div>
+    <nav class="tabs" aria-label="Admin sections">
+      <button class="active" data-tab="courses">Courses</button>
+      <button data-tab="curriculum">Modules & Lessons</button>
+      <button data-tab="students">Students</button>
+      <button data-tab="enrollments">Enrolments</button>
+      <button data-tab="progress">Progress</button>
+    </nav>
+    <section id="tab-courses" class="tabpane">
+      <div class="two">
+        <div class="panel">
+          <h2 id="courseFormTitle">Add a course</h2>
+          <form id="courseForm">
+            <input type="hidden" id="courseId">
+            <div class="field"><label for="courseTitle">Course title</label><input id="courseTitle" required maxlength="140"></div>
+            <div class="field"><label for="courseSlug">URL slug</label><input id="courseSlug" required pattern="[a-z0-9-]+" maxlength="160"></div>
+            <div class="field"><label for="courseDescription">Description</label><textarea id="courseDescription"></textarea></div>
+            <div class="row">
+              <div class="field"><label for="courseAccess">Access</label><select id="courseAccess"><option value="free">Free</option><option value="premium">Premium</option></select></div>
+              <div class="field"><label for="coursePrice">Price (set later if undecided)</label><input id="coursePrice" type="number" min="0" step="0.01" value="0"></div>
+            </div>
+            <div class="field"><label for="courseThumbnail">Thumbnail URL (optional)</label><input id="courseThumbnail" type="url"></div>
+            <label class="row" style="justify-content:flex-start"><input id="coursePublished" type="checkbox" checked style="width:auto"> Publish course</label>
+            <div class="actions" style="margin-top:15px"><button class="primary" type="submit" id="saveCourseBtn">Save course</button><button type="button" id="clearCourseBtn">Clear</button></div>
+          </form>
+          <p class="muted small">Premium course listings are visible in the catalogue, but access must only be granted after verified payment/enrolment. Payment processing is not included in this release.</p>
+        </div>
+        <div class="panel"><div class="toolbar"><h2>Course catalogue</h2><button id="refreshCoursesBtn">Refresh</button></div><div id="coursesList" class="tablewrap"><div class="empty">Loading courses…</div></div></div>
+      </div>
+    </section>
+    <section id="tab-curriculum" class="tabpane hidden">
+      <div class="two">
+        <div class="panel">
+          <h2>Add a module</h2>
+          <form id="moduleForm">
+            <div class="field"><label for="moduleCourse">Course</label><select id="moduleCourse" required></select></div>
+            <div class="field"><label for="moduleTitle">Module title</label><input id="moduleTitle" required maxlength="140"></div>
+            <div class="field"><label for="moduleDescription">Description</label><textarea id="moduleDescription"></textarea></div>
+            <div class="field"><label for="modulePosition">Order</label><input id="modulePosition" type="number" min="1" value="1"></div>
+            <button class="primary" type="submit">Create module</button>
+          </form>
+          <hr style="border:0;border-top:1px solid #34302a;margin:22px 0">
+          <h2>Add a lesson</h2>
+          <form id="lessonForm">
+            <div class="field"><label for="lessonModule">Module</label><select id="lessonModule" required></select></div>
+            <div class="field"><label for="lessonTitle">Lesson title</label><input id="lessonTitle" required maxlength="140"></div>
+            <div class="field"><label for="lessonDescription">Description</label><textarea id="lessonDescription"></textarea></div>
+            <div class="field"><label for="lessonVideo">Video URL (optional)</label><input id="lessonVideo" type="url" placeholder="Use a hosted video URL"></div>
+            <div class="field"><label for="lessonMaterial">Learning material URL (optional)</label><input id="lessonMaterial" type="url" placeholder="Use a secure file URL"></div>
+            <div class="row">
+              <div class="field"><label for="lessonPosition">Order</label><input id="lessonPosition" type="number" min="1" value="1"></div>
+              <label class="row" style="justify-content:flex-start;align-self:center"><input id="lessonPreview" type="checkbox" style="width:auto"> Free preview</label>
+            </div>
+            <button class="primary" type="submit">Create lesson</button>
+          </form>
+          <p class="muted small">This first release stores video/material links. Secure file uploads and private storage policies will be added as a separate step.</p>
+        </div>
+        <div class="panel"><div class="toolbar"><h2>Curriculum</h2><button id="refreshCurriculumBtn">Refresh</button></div><div id="curriculumList"><div class="empty">Loading curriculum…</div></div></div>
+      </div>
+    </section>
+    <section id="tab-students" class="tabpane hidden"><div class="panel"><div class="toolbar"><h2>Student profiles</h2><button id="refreshStudentsBtn">Refresh</button></div><div id="studentsList" class="tablewrap"></div></div></section>
+    <section id="tab-enrollments" class="tabpane hidden"><div class="panel"><div class="toolbar"><h2>Course enrolments</h2><button id="refreshEnrollmentsBtn">Refresh</button></div><div id="enrollmentsList" class="tablewrap"></div></div></section>
+    <section id="tab-progress" class="tabpane hidden"><div class="panel"><div class="toolbar"><h2>Lesson progress</h2><button id="refreshProgressBtn">Refresh</button></div><div id="progressList" class="tablewrap"></div></div></section>
+  </section>
+</main>
+<script type="module" src="admin.js"></script>
+</body></html>

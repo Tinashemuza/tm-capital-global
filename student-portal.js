@@ -26,6 +26,9 @@ async function showSession(session) {
   const user = session.user;
   $('studentName').textContent = user.user_metadata?.full_name || 'Student';
   $('studentEmail').textContent = user.email || '';
+  const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle();
+  const adminLink = $('adminLink');
+  if (adminLink) adminLink.classList.toggle('hidden', profile?.role !== 'admin');
   authArea.classList.add('hidden'); dashboard.classList.remove('hidden');
 }
 $('authForm').addEventListener('submit', async event => {
