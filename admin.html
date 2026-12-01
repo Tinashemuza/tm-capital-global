@@ -25,7 +25,19 @@ h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:8px 0}h2{font-size:20px
 .two{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.5fr);gap:16px}
 .field{margin:11px 0}.field label{display:block;color:#d8d3c8;font-size:12px;margin-bottom:5px}
 input,textarea,select{width:100%;padding:11px 12px;background:#090b0e;border:1px solid #39342a;color:white;border-radius:5px;font:inherit}
-textarea{min-height:90px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+textarea{min-height:90px;resize:vertical}
+.editor-shell{border:1px solid #39342a;border-radius:6px;overflow:hidden;background:#fff;color:#222}
+#lessonEditor{min-height:300px;color:#222;font-size:15px}
+#lessonEditor .ql-editor{min-height:300px;line-height:1.7}
+#lessonEditor .ql-editor h2,#lessonEditor .ql-editor h3{color:#222;margin:18px 0 8px}
+#lessonEditor .ql-editor table{border-collapse:collapse;width:100%}
+#lessonEditor .ql-editor td{border:1px solid #999;padding:7px;color:#222}
+.ql-toolbar.ql-snow{background:#f4f4f4;border:0!important;border-bottom:1px solid #ddd!important}
+.ql-container.ql-snow{border:0!important}
+.lesson-content-preview{margin-top:10px;padding:12px;background:#0b0d10;border:1px solid #2a2b2d;border-radius:6px;max-height:220px;overflow:auto}
+.lesson-content-preview h2,.lesson-content-preview h3{color:var(--gold2)}
+.lesson-content-preview table{width:100%;border-collapse:collapse;min-width:0}
+.lesson-content-preview td,.lesson-content-preview th{border:1px solid #49433a;padding:7px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
 .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:10px;border-bottom:1px solid #2a2b2d;vertical-align:top}th{color:var(--gold2);font-size:12px}td{font-size:13px}
 .badge{display:inline-block;border:1px solid var(--line);padding:2px 8px;border-radius:30px;font-size:11px;color:var(--gold2)}
 .empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #3c3528;border-radius:6px}
@@ -93,16 +105,18 @@ textarea{min-height:90px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wra
           <form id="lessonForm">
             <div class="field"><label for="lessonModule">Module</label><select id="lessonModule" required></select></div>
             <div class="field"><label for="lessonTitle">Lesson title</label><input id="lessonTitle" required maxlength="140"></div>
-            <div class="field"><label for="lessonDescription">Description</label><textarea id="lessonDescription"></textarea></div>
+            <div class="field"><label for="lessonDescription">Short description</label><textarea id="lessonDescription" placeholder="A brief summary shown in the course outline."></textarea></div>
+            <div class="field"><label>Full lesson content</label><div class="editor-shell"><div id="lessonEditor"></div></div><p class="muted small">Use headings, bold, lists, links and tables to organise the lesson.</p></div>
+            <input type="hidden" id="lessonId">
             <div class="field"><label for="lessonVideo">Video URL (optional)</label><input id="lessonVideo" type="url" placeholder="Use a hosted video URL"></div>
             <div class="field"><label for="lessonMaterial">Learning material URL (optional)</label><input id="lessonMaterial" type="url" placeholder="Use a secure file URL"></div>
             <div class="row">
               <div class="field"><label for="lessonPosition">Order</label><input id="lessonPosition" type="number" min="1" value="1"></div>
               <label class="row" style="justify-content:flex-start;align-self:center"><input id="lessonPreview" type="checkbox" style="width:auto"> Free preview</label>
             </div>
-            <button class="primary" type="submit">Create lesson</button>
+            <div class="actions"><button class="primary" type="submit" id="saveLessonBtn">Create lesson</button><button type="button" id="clearLessonBtn">Clear</button></div>
           </form>
-          <p class="muted small">This first release stores video/material links. Secure file uploads and private storage policies will be added as a separate step.</p>
+          <p class="muted small">Full lesson content is saved separately from the short description. Secure file uploads and private storage policies remain a separate step.</p>
         </div>
         <div class="panel"><div class="toolbar"><h2>Curriculum</h2><button id="refreshCurriculumBtn">Refresh</button></div><div id="curriculumList"><div class="empty">Loading curriculum…</div></div></div>
       </div>
@@ -112,5 +126,8 @@ textarea{min-height:90px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wra
     <section id="tab-progress" class="tabpane hidden"><div class="panel"><div class="toolbar"><h2>Lesson progress</h2><button id="refreshProgressBtn">Refresh</button></div><div id="progressList" class="tablewrap"></div></div></section>
   </section>
 </main>
+<link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script type="module" src="admin.js"></script>
 </body></html>

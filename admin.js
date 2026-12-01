@@ -8,6 +8,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
 const $ = id => document.getElementById(id);
 let courses = [];
 let modules = [];
+const lessonEditor = new Quill('#lessonEditor', { theme: 'snow', modules: { toolbar: [[{ header: [2, 3, false] }], ['bold', 'italic', 'underline'], [{ list: 'ordered' }, { list: 'bullet' }], ['blockquote', 'link'], ['table'], ['clean']] } });
 
 function notify(text, type = '') {
   const el = $('notice');
@@ -94,13 +95,32 @@ async function loadCurriculum() {
   $('lessonModule').innerHTML=modules.map(m=>`<option value="${m.id}">${esc(m.courses?.title||'Course')} — ${esc(m.title)}</option>`).join('')||'<option value="">Create a module first</option>';
   const byModule = new Map(modules.map(m=>[m.id,[]]));
   lessons.forEach(l=>byModule.get(l.module_id)?.push(l));
-  $('curriculumList').innerHTML = modules.length ? modules.map(m=>`<article class="card" style="margin-bottom:12px"><div class="eyebrow">${esc(m.courses?.title||'Course')}</div><h3>${esc(m.title)}</h3><p class="muted">${esc(m.description||'')}</p><div>${(byModule.get(m.id)||[]).map(l=>`<div class="feature" style="margin:7px 0"><strong>${esc(l.title)}</strong><div class="muted small">${esc(l.description||'')}${l.video_url?' • Video link set':''}${l.material_url?' • Material link set':''}</div><span class="badge">${l.is_preview?'Preview':'Enrolled access'}</span></div>`).join('') || '<p class="muted small">No lessons in this module yet.</p>'}</div></article>`).join('') : '<div class="empty">No modules created yet.</div>';
+  $('curriculumList').innerHTML = modules.length ? modules.map(m=>`<article class="card" style="margin-bottom:12px"><div class="eyebrow">${esc(m.courses?.title||'Course')}</div><h3>${esc(m.title)}</h3><p class="muted">${esc(m.description||'')}</p><div>${(byModule.get(m.id)||[]).map(l=>`<div class="feature" style="margin:7px 0"><div class="toolbar"><strong>${esc(l.title)}</strong><div class="actions"><button type="button" data-edit-lesson="${l.id}">Edit lesson</button></div></div><div class="muted small">${esc(l.description||'')}${l.video_url?' • Video link set':''}${l.material_url?' • Material link set':''}</div><span class="badge">${l.is_preview?'Preview':'Enrolled access'}</span>${l.content_html?`<div class="lesson-content-preview">${DOMPurify.sanitize(l.content_html)}</div>`:''}</div>`).join('') || '<p class="muted small">No lessons in this module yet.</p>'}</div></article>`).join('') : '<div class="empty">No modules created yet.</div>';
 }
+function resetLessonForm(){ $('lessonForm').reset(); $('lessonId').value=''; lessonEditor.setContents([]); $('lessonPosition').value=1; $('saveLessonBtn').textContent='Create lesson'; }
+$('clearLessonBtn').addEventListener('click',resetLessonForm);
+$('curriculumList').addEventListener('click',e=>{
+  const id=e.target.closest('[data-edit-lesson]')?.dataset.editLesson; if(!id)return;
+  supabase.from('lessons').select('*').eq('id',id).single().then(({data,error})=>{
+    if(error){notify(error.message,'error');return;}
+    $('lessonId').value=data.id; $('lessonModule').value=data.module_id; $('lessonTitle').value=data.title||''; $('lessonDescription').value=data.description||''; $('lessonVideo').value=data.video_url||''; $('lessonMaterial').value=data.material_url||''; $('lessonPosition').value=data.position||1; $('lessonPreview').checked=!!data.is_preview;
+    lessonEditor.setContents([]); if(data.content_html) lessonEditor.clipboard.dangerouslyPasteHTML(data.content_html);
+    $('saveLessonBtn').textContent='Update lesson'; $('lessonForm').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
 $('moduleForm').addEventListener('submit',async e=>{
   e.preventDefault();try{await must(await supabase.from('modules').insert({course_id:$('moduleCourse').value,title:$('moduleTitle').value.trim(),description:$('moduleDescription').value.trim(),position:Number($('modulePosition').value||1)}));$('moduleForm').reset();$('modulePosition').value=1;await loadCurriculum();notify('Module created.','success');}catch(err){notify(err.message,'error');}
 });
 $('lessonForm').addEventListener('submit',async e=>{
-  e.preventDefault();try{await must(await supabase.from('lessons').insert({module_id:$('lessonModule').value,title:$('lessonTitle').value.trim(),description:$('lessonDescription').value.trim(),video_url:$('lessonVideo').value.trim()||null,material_url:$('lessonMaterial').value.trim()||null,position:Number($('lessonPosition').value||1),is_preview:$('lessonPreview').checked}));$('lessonForm').reset();$('lessonPosition').value=1;await loadCurriculum();await loadStats();notify('Lesson created.','success');}catch(err){notify(err.message,'error');}
+  e.preventDefault();
+  const id=$('lessonId').value;
+  const payload={module_id:$('lessonModule').value,title:$('lessonTitle').value.trim(),description:$('lessonDescription').value.trim(),content_html:lessonEditor.root.innerHTML,video_url:$('lessonVideo').value.trim()||null,material_url:$('lessonMaterial').value.trim()||null,position:Number($('lessonPosition').value||1),is_preview:$('lessonPreview').checked};
+  try{
+    if(id) await must(await supabase.from('lessons').update(payload).eq('id',id));
+    else await must(await supabase.from('lessons').insert(payload));
+    resetLessonForm();await loadCurriculum();await loadStats();notify(id?'Lesson updated.':'Lesson created.','success');
+  }catch(err){notify(err.message||'Unable to save lesson. If content_html is missing, run the supplied SQL migration first.','error');}
 });
 async function loadStudents(){
   const rows=await must(await supabase.from('profiles').select('id,full_name,email,role,created_at').order('created_at',{ascending:false}));
