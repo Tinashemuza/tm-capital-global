@@ -109,6 +109,32 @@
       form{grid-template-columns:1fr}textarea{grid-column:auto}
       h1{font-size:44px}
     }
+
+    /* TM_Capital 3D identity refresh */
+    :root{--gold:#d6a13a;--gold2:#f4d28a;--max:1220px}
+    .nav{height:86px}
+    .brand{gap:13px;letter-spacing:.055em}
+    .brandmark{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff0c5 0,#d9a441 34%,#7b5012 72%,#21170a 100%);border:1px solid #f4d28a;color:#17120a;font-weight:950;box-shadow:inset 0 2px 5px rgba(255,255,255,.65),0 5px 18px rgba(217,164,65,.22)}
+    .brand-copy{font-size:15px}
+    .brand small{font-size:9px;letter-spacing:.22em}
+    .hero{padding:88px 0 76px;background:radial-gradient(ellipse at 78% 42%,rgba(190,133,41,.20),transparent 40%),radial-gradient(ellipse at 5% 100%,rgba(217,164,65,.08),transparent 35%),linear-gradient(120deg,#08090b 10%,#111216 100%)}
+    .hero-grid{grid-template-columns:1fr 1.02fr;gap:38px}
+    h1{font-size:clamp(43px,5.6vw,72px);max-width:720px}
+    .lead{max-width:620px;line-height:1.75}
+    .logo-visual{min-height:420px;padding:10px 0 28px}
+    .logo-frame{width:min(100%,590px);position:relative;overflow:hidden;border:1px solid rgba(231,183,92,.36);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(0,0,0,.3));box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 55px rgba(217,164,65,.13);transform:perspective(1100px) rotateY(-4deg)}
+    .logo-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.12),transparent 28%,transparent 70%,rgba(244,210,138,.08));mix-blend-mode:screen}
+    .logo-frame img{display:block;width:100%;height:auto;object-fit:contain}
+    .hero-label{bottom:0;font-size:10px;letter-spacing:.42em}
+    .btn{min-height:46px}
+    .division,.card,.cta,.course{border-radius:8px}
+    .card{background:linear-gradient(145deg,#14161a,#0e1013)}
+    .division{box-shadow:0 14px 35px rgba(0,0,0,.16)}
+    .academy{background:radial-gradient(ellipse at 80% 40%,rgba(188,132,39,.12),transparent 40%),linear-gradient(110deg,#17140f,#101114 60%,#17130c)}
+    footer{background:#08090b}
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:24px}.logo-visual{min-height:0;padding:8px 0 28px}.logo-frame{width:min(100%,520px);margin:auto;transform:none}.hero-label{bottom:0}}
+    @media(max-width:560px){.nav{height:72px}.brandmark{width:40px;height:40px}.brand-copy{font-size:13px}.brand small{font-size:8px;letter-spacing:.16em}.hero{padding:60px 0 54px}h1{font-size:clamp(40px,11vw,54px)}.logo-frame{border-radius:5px}.hero-label{font-size:8px;letter-spacing:.3em}}
+
   </style>
 </head>
 <body>
@@ -117,13 +143,13 @@
     <div class="wrap nav">
       <a class="brand" href="#home" aria-label="TM Capital home">
         <span class="brandmark">TM</span>
-        <span>TM_CAPITAL<small>MARKETS • STRATEGY • EDUCATION</small></span>
+        <span class="brand-copy">TM_CAPITAL<small>MARKETS • STRATEGY • EDUCATION</small></span>
       </a>
       <nav id="nav">
         <a href="#home">Home</a><a href="#about">About</a><a href="#trading">TM_Capital</a>
-        <a href="#academy">Academy</a><a href="student-portal.html">Student Portal</a><a href="#resources">Resources</a><a href="#contact">Contact</a>
+        <a href="#academy">Academy</a><a href="#academy">Student Portal</a><a href="#resources">Resources</a><a href="#contact">Contact</a>
       </nav>
-      <a class="btn primary" href="student-portal.html">Student Portal</a>
+      <a class="btn primary" href="#academy">Student Portal <span>→</span></a>
       <button class="menu" id="menu" aria-label="Open navigation">☰</button>
     </div>
   </header>
@@ -133,23 +159,19 @@
       <div class="wrap hero-grid">
         <div>
           <div class="eyebrow">A smarter approach to the markets</div>
-          <h1>Empowering Traders.<br><span>Building Excellence.</span></h1>
-          <p class="lead">Explore financial markets, strengthen your trading knowledge and develop a disciplined approach to decision-making.</p>
+          <h1>Markets. Strategy.<br><span>Education.</span></h1>
+          <p class="lead">A smarter approach to financial markets. Explore market insights, develop practical trading knowledge and build disciplined decision-making through TM_Capital and 4everTRADERS Academy.</p>
           <div class="hero-actions">
             <a class="btn primary" href="#trading">Explore TM_Capital <span>→</span></a>
             <a class="btn" href="#academy">Discover the Academy</a>
           </div>
           <div class="trustline"><span>◈ <b>Market insights</b></span><span>◈ <b>Practical education</b></span><span>◈ <b>Risk awareness</b></span></div>
         </div>
-        <div class="visual" aria-label="Decorative rising trading candlestick chart">
-          <div class="orb">
-            <div class="trend"></div>
-            <div class="chart">
-              <i class="candle"></i><i class="candle red"></i><i class="candle"></i><i class="candle"></i><i class="candle red"></i>
-              <i class="candle"></i><i class="candle red"></i><i class="candle"></i><i class="candle"></i><i class="candle"></i>
-            </div>
+        <div class="visual logo-visual">
+          <div class="logo-frame">
+            <img src="assets/tm-capital-3d-logo.png" alt="TM_Capital three-dimensional gold and silver brand sign with the Learn, Trade, Earn slogan">
           </div>
-          <div class="hero-label">Learn • Analyse • Execute • Review</div>
+          <div class="hero-label">Learn • Trade • Earn</div>
         </div>
       </div>
     </section>
@@ -203,7 +225,7 @@
           <h2>4everTRADERS<br><span style="color:var(--gold2)">Academy</span></h2>
           <div class="slogan">Learn → Trade → Earn</div>
           <p>Build your understanding step by step with trading education focused on practical knowledge, strategy development and responsible risk management.</p>
-          <a class="btn primary" href="student-portal.html">Register / Student Login <span>→</span></a>
+          <a class="btn primary" href="#contact">Enquire about training <span>→</span></a>
         </div>
         <div class="course-list">
           <div class="course"><span>01 &nbsp; Trading Foundations</span><span>Beginner</span></div>
