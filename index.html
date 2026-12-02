@@ -27,8 +27,6 @@
     nav a:hover{color:var(--gold2)}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:4px;border:1px solid var(--gold);font-size:13px;font-weight:750;letter-spacing:.02em;transition:.2s}
     .btn.primary{background:linear-gradient(135deg,#f2d18c,#c58a2b);color:#17120a;border:0}
-    .btn.mentorship-hero{background:rgba(8,9,11,.72);color:var(--gold2);border-color:var(--gold);}
-    .btn.mentorship-hero:hover{background:rgba(217,164,65,.10);border-color:var(--gold2)}
     .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(217,164,65,.16)}
     .menu{display:none;background:none;color:white;border:1px solid var(--line);padding:8px 11px;border-radius:4px}
     .hero{position:relative;overflow:hidden;padding:105px 0 94px;background:radial-gradient(ellipse at 78% 30%,rgba(176,120,31,.17),transparent 38%),linear-gradient(120deg,#090a0c 15%,#111317 100%)}
@@ -86,6 +84,13 @@
     .cta h2{font-size:clamp(27px,4vw,40px);margin:0 0 8px}.cta p{margin:0;color:var(--muted)}
     .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px}
     .contact-info p{color:var(--muted)}
+    .social-connect{margin-top:28px;padding:20px 22px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,rgba(217,164,65,.08),rgba(255,255,255,.02))}
+    .social-connect h3{margin:0 0 7px;font-size:17px;color:var(--gold2)}
+    .social-connect p{margin:0 0 15px;font-size:13px}
+    .social-links{display:flex;gap:10px;flex-wrap:wrap}
+    .social-link{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid rgba(217,164,65,.42);border-radius:5px;color:#f4d28a;font-size:13px;font-weight:750;transition:.2s}
+    .social-link:hover{background:rgba(217,164,65,.12);border-color:var(--gold2);transform:translateY(-2px)}
+    .social-link svg{width:18px;height:18px;fill:currentColor}
     form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
     input,textarea,select{width:100%;padding:14px;background:#111317;border:1px solid rgba(255,255,255,.12);color:var(--text);font:inherit;border-radius:2px}
     textarea{grid-column:1/-1;min-height:120px;resize:vertical}
@@ -200,7 +205,6 @@
           <div class="hero-actions">
             <a class="btn primary" href="#trading">Explore TM_Capital <span>→</span></a>
             <a class="btn" href="#academy">Discover the Academy</a>
-            <a class="btn mentorship-hero" href="#mentorship">Discover Mentorship <span>→</span></a>
           </div>
           <div class="trustline"><span>◈ <b>Market insights</b></span><span>◈ <b>Practical education</b></span><span>◈ <b>Risk awareness</b></span></div>
         </div>
@@ -351,8 +355,18 @@
         <div class="contact-info">
           <div class="eyebrow">Contact</div>
           <h2 style="font-size:38px;line-height:1.1">Let's talk trading and education.</h2>
-          <p>Send an enquiry about training, market education, collaborations or general information. Contact details and social links can be added before launch.</p>
-          <p style="color:var(--gold2);font-size:13px">TM_Capital<br>Home of 4everTRADERS Academy</p>
+          <p>Send an enquiry about training, market education, collaborations or general information. Connect with TM_Capital Global through our community channel.</p>
+          <p style="color:var(--gold2);font-size:13px">TM_Capital Global<br>Home of 4everTRADERS Academy</p>
+          <div class="social-connect" aria-label="Connect with TM_Capital Global">
+            <h3>Connect With Us</h3>
+            <p>Follow TM_Capital Global for market updates, learning content and community announcements.</p>
+            <div class="social-links">
+              <a class="social-link" href="https://www.instagram.com/tm_capitalglobal/" target="_blank" rel="noopener noreferrer" aria-label="Visit TM_Capital Global on Instagram">Instagram <span aria-hidden="true">↗</span></a>
+              <a class="social-link" href="https://x.com/tm_capitalglobal" target="_blank" rel="noopener noreferrer" aria-label="Visit TM_Capital Global on X">X (Twitter) <span aria-hidden="true">↗</span></a>
+              <a class="social-link" href="https://www.tiktok.com/@tm_capitalglobal" target="_blank" rel="noopener noreferrer" aria-label="Visit TM_Capital Global on TikTok">TikTok <span aria-hidden="true">↗</span></a>
+              <a class="social-link" href="https://t.me/big_tinashe" target="_blank" rel="noopener noreferrer" aria-label="Join TM_Capital Global on Telegram">Telegram <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
         </div>
         <form id="contactForm">
           <input name="name" placeholder="Your name" required aria-label="Your name">
@@ -374,7 +388,7 @@
     <div class="wrap">
       <div class="footer-row">
         <div><strong style="color:#eee;letter-spacing:.08em">TM_CAPITAL</strong><br><span>Home of 4everTRADERS Academy</span></div>
-        <div class="footer-links"><a href="#home">Home</a><a href="#trading">TM_Capital</a><a href="#academy">Academy</a><a href="#contact">Contact</a></div>
+        <div class="footer-links"><a href="#home">Home</a><a href="#trading">TM_Capital</a><a href="#academy">Academy</a><a href="#contact">Contact</a><a href="https://www.instagram.com/tm_capitalglobal/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://x.com/tm_capitalglobal" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://www.tiktok.com/@tm_capitalglobal" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a href="https://t.me/big_tinashe" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div>
         <div>© <span id="year"></span> TM_Capital</div>
       </div>
       <p class="disclaimer">Educational content is provided for general information only and is not investment advice, a recommendation to trade, or a promise of results. Trading financial instruments involves risk, including the possible loss of capital. Past performance does not guarantee future results.</p>
