@@ -186,6 +186,36 @@
     .founder-copy .eyebrow{margin-bottom:14px}.founder-copy h2{margin:0 0 8px}.founder-role{color:var(--gold2);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin:0 0 22px}.founder-copy p{color:var(--muted);line-height:1.85;margin:0 0 15px}.founder-signoff{margin-top:25px;padding-top:18px;border-top:1px solid var(--line);color:#eee;font-weight:750}.founder-signoff span{display:block;color:var(--gold2);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:5px}
     @media(max-width:760px){.founder-section{padding:64px 0}.founder-grid{grid-template-columns:1fr;gap:30px}.founder-photo-wrap{width:min(68%,250px);max-width:250px}.founder-copy{text-align:center}.founder-copy h2{font-size:32px}}
 
+
+    .marketplace-intro{max-width:760px;margin:0 auto 34px;text-align:center}
+    .academy-explore-actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin:25px 0 22px}
+    .resource-panels{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 34px}
+    .resource-panel{scroll-margin-top:105px;padding:22px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:7px}
+    .resource-panel h3{font-size:19px;margin:7px 0}
+    .resource-panel p{font-size:13px;color:var(--muted);margin:0 0 16px}
+    .resource-links{display:grid;gap:9px}
+    .resource-link{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 14px;border:1px solid rgba(217,164,65,.24);border-radius:5px;background:rgba(0,0,0,.18);transition:.2s}
+    .resource-link:hover{border-color:var(--gold2);background:rgba(217,164,65,.08);transform:translateY(-1px)}
+    .resource-link strong,.resource-link small{display:block}
+    .resource-link strong{font-size:14px;color:var(--text)}
+    .resource-link small{font-size:11px;color:var(--muted);margin-top:2px}
+    .resource-link>b{color:var(--gold2);font-size:18px}
+    .marketplace-intro p{color:var(--muted);margin:10px auto 0}
+    .marketplace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .market-card{display:flex;flex-direction:column;min-height:290px;padding:24px;background:linear-gradient(145deg,#171a1f,#101216);border:1px solid rgba(255,255,255,.09);border-radius:6px;transition:.2s}
+    .market-card:hover{transform:translateY(-4px);border-color:var(--line)}
+    .market-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+    .market-category{color:var(--gold2);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:850}
+    .course-access{font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:20px;background:rgba(67,197,138,.12);color:#7fe0b0;border:1px solid rgba(67,197,138,.28)}
+    .course-access.premium{background:rgba(217,164,65,.1);color:var(--gold2);border-color:var(--line)}
+    .market-card h3{font-size:19px;line-height:1.3;margin:0 0 10px}
+    .market-card p{font-size:13px;color:var(--muted);margin:0 0 20px;flex:1}
+    .market-card .course-meta{font-size:11px;color:#c7c7c3;margin-bottom:17px}
+    .market-card .btn{width:100%;text-align:center}
+    .marketplace-note{margin:25px auto 0;max-width:850px;text-align:center;color:var(--muted);font-size:12px}
+    @media(max-width:850px){.marketplace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-panels{grid-template-columns:1fr}}
+    @media(max-width:560px){.marketplace-grid{grid-template-columns:1fr}.market-card{min-height:0}}
+
   </style>
 </head>
 <body>
@@ -297,22 +327,89 @@
     </section>
 
     <section class="academy" id="academy">
-      <div class="wrap academy-grid">
-        <div>
-          <div class="eyebrow">Your learning journey starts here</div>
-          <h2>4everTRADERS<br><span style="color:var(--gold2)">Academy</span></h2>
-          <div class="slogan">Learn → Trade → Earn</div>
-          <p>Build your understanding step by step with trading education focused on practical knowledge, strategy development and responsible risk management.</p>
-          <a class="btn primary" href="#contact">Enquire about training <span>→</span></a>
+      <div class="wrap">
+        <div class="marketplace-intro">
+          <div class="eyebrow">4everTRADERS Academy · Course Marketplace</div>
+          <h2>Learn → Trade → <span style="color:var(--gold2)">Earn</span></h2>
+          <p>Explore structured trading education, from foundational market knowledge to specialised learning in forex, technical analysis, synthetic indices and risk management.</p>
         </div>
-        <div class="course-list">
-          <div class="course"><span>01 &nbsp; Trading Foundations</span><span>Beginner</span></div>
-          <div class="course"><span>02 &nbsp; Forex Essentials</span><span>Core</span></div>
-          <div class="course"><span>03 &nbsp; Synthetic Indices</span><span>Core</span></div>
-          <div class="course"><span>04 &nbsp; Technical Analysis</span><span>Intermediate</span></div>
-          <div class="course"><span>05 &nbsp; Risk &amp; Trade Management</span><span>All levels</span></div>
-          <div class="course"><span>06 &nbsp; Trading Psychology</span><span>All levels</span></div>
+        <div class="academy-explore-actions" aria-label="Explore trading resources">
+          <a class="btn primary" href="#trading-brokers">Explore Trading Brokers <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="#trading-platforms">Explore Trading Platforms <span aria-hidden="true">↗</span></a>
         </div>
+        <div class="resource-panels">
+          <div class="resource-panel" id="trading-brokers">
+            <div class="eyebrow">Broker directory</div>
+            <h3>Explore Trading Brokers</h3>
+            <p>Visit the broker websites below to review their services, account conditions, fees and regulatory information before deciding whether to open an account.</p>
+            <div class="resource-links">
+              <a class="resource-link" href="https://one.exnessonelink.com/a/t2enq2en" target="_blank" rel="noopener noreferrer"><span><strong>Exness</strong><small>Visit broker website</small></span><b aria-hidden="true">↗</b></a>
+              <a class="resource-link" href="https://t.co/06y1cfAdZp" target="_blank" rel="noopener noreferrer"><span><strong>Deriv</strong><small>Visit broker website</small></span><b aria-hidden="true">↗</b></a>
+            </div>
+          </div>
+          <div class="resource-panel" id="trading-platforms">
+            <div class="eyebrow">Trading software</div>
+            <h3>Explore Trading Platforms</h3>
+            <p>Explore popular charting and trading platforms. Check compatibility with your chosen broker and the instruments available in your region.</p>
+            <div class="resource-links">
+              <a class="resource-link" href="https://www.metatrader4.com/" target="_blank" rel="noopener noreferrer"><span><strong>MetaTrader 4</strong><small>Trading platform</small></span><b aria-hidden="true">↗</b></a>
+              <a class="resource-link" href="https://www.metatrader5.com/" target="_blank" rel="noopener noreferrer"><span><strong>MetaTrader 5</strong><small>Trading platform</small></span><b aria-hidden="true">↗</b></a>
+              <a class="resource-link" href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer"><span><strong>TradingView</strong><small>Charts and market analysis</small></span><b aria-hidden="true">↗</b></a>
+            </div>
+          </div>
+        </div>
+        <div class="marketplace-grid">
+          <article class="market-card">
+            <div class="market-card-top"><span class="market-category">Trading foundations</span><span class="course-access">Free</span></div>
+            <h3>Trading Foundations</h3>
+            <p>Build a starting understanding of financial markets, trading terminology and the foundations of responsible participation.</p>
+            <div class="course-meta">Beginner · Introductory learning</div>
+            <a class="btn primary" href="/student-portal.html">Access free course →</a>
+          </article>
+          <article class="market-card">
+            <div class="market-card-top"><span class="market-category">Forex</span><span class="course-access premium">Premium</span></div>
+            <h3>Advanced Forex Trading</h3>
+            <p>Explore advanced forex analysis, trading strategies and execution principles.</p>
+            <div class="course-meta">Intermediate · Premium course</div>
+            <a class="btn" href="/student-portal.html">View in Student Portal →</a>
+          </article>
+          <article class="market-card">
+            <div class="market-card-top"><span class="market-category">Technical analysis</span><span class="course-access premium">Premium</span></div>
+            <h3>Technical Analysis Masterclass</h3>
+            <p>Study chart patterns, indicators and market structure as part of a structured analysis process.</p>
+            <div class="course-meta">Intermediate · Premium course</div>
+            <a class="btn" href="/student-portal.html">View in Student Portal →</a>
+          </article>
+          <article class="market-card">
+            <div class="market-card-top"><span class="market-category">Synthetic indices</span><span class="course-access premium">Premium</span></div>
+            <h3>Synthetic Indices Trading</h3>
+            <p>Learn about synthetic indices behaviour, strategy development and risk considerations.</p>
+            <div class="course-meta">Specialised · Premium course</div>
+            <a class="btn" href="/student-portal.html">View in Student Portal →</a>
+          </article>
+          <article class="market-card">
+            <div class="market-card-top"><span class="market-category">Risk management</span><span class="course-access premium">Premium</span></div>
+            <h3>Risk Management Masterclass</h3>
+            <p>Understand position sizing, exposure, drawdown and capital-preservation principles.</p>
+            <div class="course-meta">All levels · Premium course</div>
+            <a class="btn" href="/student-portal.html">View in Student Portal →</a>
+          </article>
+          <article class="market-card">
+            <div class="market-card-top"><span class="market-category">Trader development</span><span class="course-access premium">Premium</span></div>
+            <h3>Trading Psychology</h3>
+            <p>Develop greater awareness of discipline, emotional control and decision-making in trading.</p>
+            <div class="course-meta">All levels · Premium course</div>
+            <a class="btn" href="/student-portal.html">View in Student Portal →</a>
+          </article>
+          <article class="market-card">
+            <div class="market-card-top"><span class="market-category">Synthetic indices</span><span class="course-access premium">Premium</span></div>
+            <h3>Boom 100 Index Strategy Masterclass</h3>
+            <p>Explore Boom 100 Index behaviour, strategy concepts and risk-control considerations.</p>
+            <div class="course-meta">Specialised · Premium course</div>
+            <a class="btn" href="/student-portal.html">View in Student Portal →</a>
+          </article>
+        </div>
+        <p class="marketplace-note">Premium course prices and purchase options will be displayed once the payment setup is finalised. Enrolment and access remain subject to confirmation through the Academy.</p>
       </div>
     </section>
     <section id="mentorship" class="mentorship-section">
