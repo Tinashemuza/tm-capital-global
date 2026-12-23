@@ -250,6 +250,30 @@
     @media(min-width:851px) and (max-width:1120px){nav{gap:11px;font-size:11px}.nav>.btn{padding:10px 12px;font-size:11px}}
     @media(max-width:850px){.corporate-pillars{grid-template-columns:1fr}.research-grid,.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{top:86px;max-height:calc(100vh - 86px);overflow:auto}}
     @media(max-width:560px){nav{top:72px;max-height:calc(100vh - 72px)}.research-grid,.tools-grid{grid-template-columns:1fr}.pillar{padding:17px}.research-card,.tool-card{padding:21px}}
+
+    /* Phase 2: Academy marketplace enhancements */
+    .academy-tools{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:16px;align-items:center;margin:28px 0 18px;padding:18px;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:8px}
+    .course-search{width:100%;min-height:46px;padding:12px 14px;background:#0c0e11;border:1px solid rgba(255,255,255,.16);border-radius:5px;color:var(--text);font:inherit}
+    .course-search:focus,.filter-btn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+    .course-filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+    .filter-btn{border:1px solid var(--line);background:#111317;color:var(--text);border-radius:999px;padding:9px 13px;font-size:12px;font-weight:700;cursor:pointer}
+    .filter-btn[aria-pressed="true"]{background:var(--gold);color:#17120a;border-color:var(--gold)}
+    .market-card{display:flex;flex-direction:column;min-height:100%}
+    .market-card .course-meta{margin-top:auto;padding:16px 0 13px}
+    .course-outcome{color:var(--muted);font-size:13px;margin:0 0 16px}
+    .course-card-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+    .course-card-actions .btn{flex:1 1 180px}
+    .course-status{display:inline-flex;align-items:center;gap:7px;color:var(--gold2);font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;margin-top:12px}
+    .course-status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+    .marketplace-note{padding:16px 18px;background:rgba(217,164,65,.07);border:1px solid var(--line);border-radius:6px;color:#d8d4ca;font-size:13px}
+    .academy-pathway{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+    .pathway-step{padding:18px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025);border-radius:7px}
+    .pathway-step b{display:block;color:var(--gold2);font-size:12px;letter-spacing:.12em;margin-bottom:6px}
+    .pathway-step strong{display:block;margin-bottom:5px}
+    .pathway-step p{margin:0;color:var(--muted);font-size:13px}
+    .no-courses{grid-column:1/-1;padding:25px;text-align:center;border:1px dashed var(--line);border-radius:7px;color:var(--muted)}
+    @media(max-width:760px){.academy-tools{grid-template-columns:1fr}.course-filters{justify-content:flex-start}.academy-pathway{grid-template-columns:1fr}}
+
   </style>
 </head>
 <body>
@@ -485,58 +509,95 @@
             </a>
           </div>
         </div>
-        <div class="marketplace-grid">
-          <article class="market-card">
+        <div class="academy-pathway" aria-label="Academy learning pathway">
+          <div class="pathway-step"><b>01 · LEARN</b><strong>Build your foundation</strong><p>Start with market terminology, trading mechanics and responsible participation.</p></div>
+          <div class="pathway-step"><b>02 · PRACTISE</b><strong>Develop a process</strong><p>Study chart behaviour, test ideas and document decisions in a trading journal.</p></div>
+          <div class="pathway-step"><b>03 · IMPROVE</b><strong>Review and refine</strong><p>Use risk controls, feedback and ongoing learning to strengthen your approach.</p></div>
+        </div>
+        <div class="academy-tools" aria-label="Find an Academy course">
+          <label>
+            <span class="eyebrow" style="display:block;margin-bottom:7px">Find a course</span>
+            <input class="course-search" id="courseSearch" type="search" placeholder="Search courses or topics…" autocomplete="off" aria-label="Search Academy courses">
+          </label>
+          <div>
+            <span class="eyebrow" style="display:block;margin-bottom:7px">Filter by subject</span>
+            <div class="course-filters" role="group" aria-label="Filter courses">
+              <button class="filter-btn" type="button" data-course-filter="all" aria-pressed="true">All courses</button>
+              <button class="filter-btn" type="button" data-course-filter="foundations" aria-pressed="false">Foundations</button>
+              <button class="filter-btn" type="button" data-course-filter="forex" aria-pressed="false">Forex</button>
+              <button class="filter-btn" type="button" data-course-filter="technical" aria-pressed="false">Technical</button>
+              <button class="filter-btn" type="button" data-course-filter="synthetic" aria-pressed="false">Synthetic</button>
+              <button class="filter-btn" type="button" data-course-filter="risk" aria-pressed="false">Risk &amp; mindset</button>
+            </div>
+          </div>
+        </div>
+        <p id="courseCount" class="course-meta" aria-live="polite">Showing all 7 Academy courses.</p>
+        <div class="marketplace-grid" id="courseGrid">
+          <article class="market-card" data-course-category="foundations" data-course-title="trading foundations">
             <div class="market-card-top"><span class="market-category">Trading foundations</span><span class="course-access">Free</span></div>
             <h3>Trading Foundations</h3>
             <p>Build a starting understanding of financial markets, trading terminology and the foundations of responsible participation.</p>
+            <p class="course-outcome">Understand essential market concepts, order types, currency pairs and foundational risk principles.</p>
             <div class="course-meta">Beginner · Introductory learning</div>
+            <div class="course-status">Free learning access</div>
             <a class="btn primary" href="/student-portal.html">Access free course →</a>
           </article>
-          <article class="market-card">
+          <article class="market-card" data-course-category="forex" data-course-title="advanced forex trading">
             <div class="market-card-top"><span class="market-category">Forex</span><span class="course-access premium">Premium</span></div>
             <h3>Advanced Forex Trading</h3>
             <p>Explore advanced forex analysis, trading strategies and execution principles.</p>
+            <p class="course-outcome">Explore forex market structure, analysis frameworks, strategy development and trade execution concepts.</p>
             <div class="course-meta">Intermediate · Premium course</div>
+            <div class="course-status">Premium course · access via Student Portal</div>
             <a class="btn" href="/student-portal.html">View in Student Portal →</a>
           </article>
-          <article class="market-card">
+          <article class="market-card" data-course-category="technical" data-course-title="technical analysis masterclass">
             <div class="market-card-top"><span class="market-category">Technical analysis</span><span class="course-access premium">Premium</span></div>
             <h3>Technical Analysis Masterclass</h3>
             <p>Study chart patterns, indicators and market structure as part of a structured analysis process.</p>
+            <p class="course-outcome">Develop a repeatable approach to chart reading, trends, price patterns and technical context.</p>
             <div class="course-meta">Intermediate · Premium course</div>
+            <div class="course-status">Premium course · access via Student Portal</div>
             <a class="btn" href="/student-portal.html">View in Student Portal →</a>
           </article>
-          <article class="market-card">
+          <article class="market-card" data-course-category="synthetic" data-course-title="synthetic indices trading">
             <div class="market-card-top"><span class="market-category">Synthetic indices</span><span class="course-access premium">Premium</span></div>
             <h3>Synthetic Indices Trading</h3>
             <p>Learn about synthetic indices behaviour, strategy development and risk considerations.</p>
+            <p class="course-outcome">Study synthetic-market characteristics, strategy testing and the importance of risk controls.</p>
             <div class="course-meta">Specialised · Premium course</div>
+            <div class="course-status">Premium course · access via Student Portal</div>
             <a class="btn" href="/student-portal.html">View in Student Portal →</a>
           </article>
-          <article class="market-card">
+          <article class="market-card" data-course-category="risk" data-course-title="risk management masterclass">
             <div class="market-card-top"><span class="market-category">Risk management</span><span class="course-access premium">Premium</span></div>
             <h3>Risk Management Masterclass</h3>
             <p>Understand position sizing, exposure, drawdown and capital-preservation principles.</p>
+            <p class="course-outcome">Practise thinking about position sizing, exposure, drawdown and capital preservation.</p>
             <div class="course-meta">All levels · Premium course</div>
+            <div class="course-status">Premium course · access via Student Portal</div>
             <a class="btn" href="/student-portal.html">View in Student Portal →</a>
           </article>
-          <article class="market-card">
+          <article class="market-card" data-course-category="risk" data-course-title="trading psychology">
             <div class="market-card-top"><span class="market-category">Trader development</span><span class="course-access premium">Premium</span></div>
             <h3>Trading Psychology</h3>
             <p>Develop greater awareness of discipline, emotional control and decision-making in trading.</p>
+            <p class="course-outcome">Build awareness of trading habits, emotional discipline, journaling and decision review.</p>
             <div class="course-meta">All levels · Premium course</div>
+            <div class="course-status">Premium course · access via Student Portal</div>
             <a class="btn" href="/student-portal.html">View in Student Portal →</a>
           </article>
-          <article class="market-card">
+          <article class="market-card" data-course-category="synthetic" data-course-title="boom 100 index strategy masterclass">
             <div class="market-card-top"><span class="market-category">Synthetic indices</span><span class="course-access premium">Premium</span></div>
             <h3>Boom 100 Index Strategy Masterclass</h3>
             <p>Explore Boom 100 Index behaviour, strategy concepts and risk-control considerations.</p>
+            <p class="course-outcome">Explore Boom 100 Index behaviour, strategy concepts and risk-control considerations.</p>
             <div class="course-meta">Specialised · Premium course</div>
+            <div class="course-status">Premium course · access via Student Portal</div>
             <a class="btn" href="/student-portal.html">View in Student Portal →</a>
           </article>
         </div>
-        <p class="marketplace-note">Premium course prices and purchase options will be displayed once the payment setup is finalised. Enrolment and access remain subject to confirmation through the Academy.</p>
+        <p class="marketplace-note">Premium course pricing and online checkout are not yet enabled. For current availability and enrolment guidance, sign in to the Student Portal or contact the Academy. Online payments will be introduced only after the payment gateway and payment verification have been fully configured. Existing course access remains subject to Academy confirmation.</p>
       </div>
     </section>
     <section id="mentorship" class="mentorship-section">
@@ -694,6 +755,39 @@
     ['rrRisk','rrReward'].forEach(id => document.getElementById(id).addEventListener('input', updateRiskReward));
     updatePositionSize();
     updateRiskReward();
+
+
+    // Academy marketplace: local search and subject filters; no student data is collected.
+    const courseSearch = document.getElementById('courseSearch');
+    const courseCards = Array.from(document.querySelectorAll('#courseGrid .market-card'));
+    const courseCount = document.getElementById('courseCount');
+    const filterButtons = Array.from(document.querySelectorAll('[data-course-filter]'));
+    let activeCourseFilter = 'all';
+    function filterAcademyCourses() {
+      const term = (courseSearch?.value || '').trim().toLowerCase();
+      let visible = 0;
+      courseCards.forEach(card => {
+        const categoryMatch = activeCourseFilter === 'all' || card.dataset.courseCategory === activeCourseFilter;
+        const textMatch = !term || card.textContent.toLowerCase().includes(term);
+        const show = categoryMatch && textMatch;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      if (courseCount) courseCount.textContent = `Showing ${visible} of ${courseCards.length} Academy courses.`;
+      let empty = document.getElementById('noCoursesMessage');
+      if (!visible && !empty) {
+        empty = document.createElement('div');
+        empty.id = 'noCoursesMessage'; empty.className = 'no-courses';
+        empty.textContent = 'No courses match your search. Try another keyword or select All courses.';
+        document.getElementById('courseGrid').appendChild(empty);
+      } else if (visible && empty) empty.remove();
+    }
+    courseSearch?.addEventListener('input', filterAcademyCourses);
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+      activeCourseFilter = button.dataset.courseFilter;
+      filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      filterAcademyCourses();
+    }));
 
     document.querySelectorAll('[data-mentorship]').forEach(link => {
       link.addEventListener('click', () => {
