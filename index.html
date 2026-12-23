@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TM_Capital — empowering traders through market insights, trading education and disciplined risk management. Home of 4everTRADERS Academy.">
+  <meta name="description" content="TM_Capital Global connects market insights, quantitative research, trading tools and practical education through 4everTRADERS Academy.">
   <meta name="theme-color" content="#090a0c">
-  <title>TM_Capital | 4everTRADERS Academy</title>
+  <meta property="og:title" content="TM_Capital Global | Markets, Strategy & Education">
+  <meta property="og:description" content="Market insights, quantitative research, trading tools and practical education through 4everTRADERS Academy.">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="index,follow">
+  <title>TM_Capital Global | 4everTRADERS Academy</title>
   <style>
     :root {
       --bg:#08090b; --panel:#111317; --panel2:#171a1f; --gold:#d9a441;
@@ -221,6 +225,31 @@
     @media(max-width:850px){.marketplace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-panels{grid-template-columns:1fr}}
     @media(max-width:560px){.marketplace-grid{grid-template-columns:1fr}.market-card{min-height:0}}
 
+
+
+    /* Phase 1: Research Centre, Trading Tools and corporate profile */
+    .corporate-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+    .pillar{padding:20px;border:1px solid rgba(217,164,65,.2);background:rgba(255,255,255,.025);border-radius:7px}
+    .pillar strong{display:block;color:var(--gold2);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+    .pillar span{display:block;color:var(--muted);font-size:12px}
+    .phase-section{background:linear-gradient(180deg,#0b0d10,#101216)}
+    .phase-section.alt{background:#0d0f12}
+    .research-grid,.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .research-card,.tool-card{background:linear-gradient(145deg,#17191d,#101216);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:25px;min-width:0}
+    .research-card .label,.tool-card .label{color:var(--gold2);font-size:9px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
+    .research-card h3,.tool-card h3{font-size:19px;margin:12px 0 8px}
+    .research-card p,.tool-card p{color:var(--muted);font-size:13px;margin:0 0 16px}
+    .status-chip{display:inline-flex;padding:5px 9px;border:1px solid var(--line);border-radius:99px;color:#d7c39d;font-size:10px;font-weight:750;letter-spacing:.04em}
+    .tool-card label{display:block;color:#d9d6ce;font-size:12px;margin:12px 0 5px}
+    .tool-card input{padding:11px;border-radius:5px}
+    .tool-result{margin-top:15px;padding:13px;border-radius:5px;background:rgba(217,164,65,.08);border:1px solid var(--line);color:var(--gold2);font-size:13px;min-height:48px}
+    .tool-result strong{font-size:20px;display:block;color:#fff}
+    .tool-footnote{font-size:10px!important;margin-top:10px!important}
+    .section-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+    .anchor-offset{scroll-margin-top:105px}
+    @media(min-width:851px) and (max-width:1120px){nav{gap:11px;font-size:11px}.nav>.btn{padding:10px 12px;font-size:11px}}
+    @media(max-width:850px){.corporate-pillars{grid-template-columns:1fr}.research-grid,.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{top:86px;max-height:calc(100vh - 86px);overflow:auto}}
+    @media(max-width:560px){nav{top:72px;max-height:calc(100vh - 72px)}.research-grid,.tools-grid{grid-template-columns:1fr}.pillar{padding:17px}.research-card,.tool-card{padding:21px}}
   </style>
 </head>
 <body>
@@ -233,10 +262,11 @@
       </a>
       <nav id="nav">
         <a href="#home">Home</a><a href="#about">About</a><a href="#trading">TM_Capital</a>
-        <a href="#academy">Academy</a><a href="#mentorship">Mentorship</a><a href="/student-portal.html">Student Portal</a><a href="#resources">Resources</a><a href="#contact">Contact</a>
+        <a href="#research">Research</a><a href="#tools">Trading Tools</a><a href="#academy">Academy</a>
+        <a href="#mentorship">Mentorship</a><a href="/student-portal.html">Student Portal</a><a href="#resources">Resources</a><a href="#contact">Contact</a>
       </nav>
       <a class="btn primary" href="/student-portal.html">Student Portal <span>→</span></a>
-      <button class="menu" id="menu" aria-label="Open navigation">☰</button>
+      <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">☰</button>
     </div>
   </header>
 
@@ -284,6 +314,11 @@
             <a class="textlink" href="#academy">Explore the Academy <span>→</span></a>
           </article>
         </div>
+        <div class="corporate-pillars" aria-label="TM_Capital Global principles">
+          <div class="pillar"><strong>Our vision</strong><span>Make market knowledge more accessible and encourage informed, responsible participation in financial markets.</span></div>
+          <div class="pillar"><strong>Our mission</strong><span>Connect market perspectives, practical education and structured trader development in one learning ecosystem.</span></div>
+          <div class="pillar"><strong>Our values</strong><span>Research, discipline, transparency, continuous learning and risk awareness.</span></div>
+        </div>
         <a class="mentorship-banner" href="#mentorship">
           <span class="mentorship-banner-copy">
             <span class="mentorship-banner-tag">Personal guidance · Practical development</span>
@@ -327,6 +362,76 @@
           <article class="card"><div class="icon">↗</div><h3>Synthetic Indices</h3><p>Study synthetic-market mechanics and build a structured approach to strategy testing.</p></article>
           <article class="card"><div class="icon">⌖</div><h3>Risk Management</h3><p>Understand position sizing, exposure, drawdown and the importance of capital preservation.</p></article>
           <article class="card"><div class="icon">◎</div><h3>Trading Psychology</h3><p>Explore patience, consistency, journaling and the habits that support disciplined decisions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" class="phase-section anchor-offset">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">TM_Capital Research Centre</div>
+          <h2>Research before decisions.</h2>
+          <p>A dedicated home for market commentary, technical perspectives and quantitative research. Publications will be clearly dated and presented for educational purposes.</p>
+        </div>
+        <div class="research-grid">
+          <article class="research-card">
+            <div class="label">Market intelligence</div>
+            <h3>Market Outlooks</h3>
+            <p>Structured commentary on market themes, key technical areas and events that may influence price behaviour.</p>
+            <span class="status-chip">Publication area coming soon</span>
+          </article>
+          <article class="research-card">
+            <div class="label">Technical perspectives</div>
+            <h3>Technical Analysis</h3>
+            <p>Educational chart studies covering market structure, price action, support and resistance, and multi-timeframe context.</p>
+            <span class="status-chip">Publication area coming soon</span>
+          </article>
+          <article class="research-card">
+            <div class="label">Quantitative research</div>
+            <h3>Quantitative Insights</h3>
+            <p>Research-led explorations of volatility, risk measurement, trading performance and quantitative methods.</p>
+            <span class="status-chip">Publication area coming soon</span>
+          </article>
+        </div>
+        <div class="section-actions"><a class="btn" href="#contact">Enquire about research <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section id="tools" class="phase-section alt anchor-offset">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Trading Tools</div>
+          <h2>Plan risk. Measure decisions.</h2>
+          <p>Simple browser-based learning tools to help explore position sizing and risk/reward concepts. Results are estimates, not trade recommendations.</p>
+        </div>
+        <div class="tools-grid">
+          <article class="tool-card">
+            <div class="label">Interactive calculator</div>
+            <h3>Risk & Position Size</h3>
+            <p>Estimate the cash amount at risk and position size using your own pip-value assumption.</p>
+            <label for="accountBalance">Account balance</label><input id="accountBalance" type="number" min="0" step="any" value="1000">
+            <label for="riskPercent">Risk per trade (%)</label><input id="riskPercent" type="number" min="0" max="100" step="any" value="1">
+            <label for="stopPips">Stop-loss distance (pips)</label><input id="stopPips" type="number" min="0" step="any" value="25">
+            <label for="pipValue">Pip value per 1.00 lot (account currency)</label><input id="pipValue" type="number" min="0" step="any" value="10">
+            <div class="tool-result" id="positionResult" aria-live="polite">Estimated risk and position size will appear here.</div>
+            <p class="tool-footnote">Assumes a constant pip value. Actual pip value varies by instrument, quote currency, contract specification and account currency.</p>
+          </article>
+          <article class="tool-card">
+            <div class="label">Interactive calculator</div>
+            <h3>Risk / Reward</h3>
+            <p>Compare a planned stop distance with a potential target distance.</p>
+            <label for="rrRisk">Risk distance (pips or points)</label><input id="rrRisk" type="number" min="0" step="any" value="20">
+            <label for="rrReward">Potential reward distance (pips or points)</label><input id="rrReward" type="number" min="0" step="any" value="40">
+            <div class="tool-result" id="rrResult" aria-live="polite">Estimated risk/reward ratio will appear here.</div>
+            <p class="tool-footnote">The ratio does not indicate the probability of a trade succeeding and excludes fees, slippage and execution differences.</p>
+          </article>
+          <article class="tool-card">
+            <div class="label">Coming in a later release</div>
+            <h3>Trading Journal</h3>
+            <p>A structured way to record trade plans, screenshots, execution notes, outcomes and lessons learned.</p>
+            <span class="status-chip">Planned feature</span>
+            <div class="section-actions"><a class="textlink" href="#academy">Explore Academy resources <span aria-hidden="true">→</span></a></div>
+          </article>
         </div>
       </div>
     </section>
@@ -538,7 +643,7 @@
     <div class="wrap">
       <div class="footer-row">
         <div><strong style="color:#eee;letter-spacing:.08em">TM_CAPITAL</strong><br><span>Home of 4everTRADERS Academy</span></div>
-        <div class="footer-links"><a href="#home">Home</a><a href="#trading">TM_Capital</a><a href="#academy">Academy</a><a href="#contact">Contact</a><a href="https://www.instagram.com/tm_capitalglobal/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.7" cy="6.5" r="1.2"/></svg> Instagram ↗</a><a href="https://x.com/big_tinashe" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.5L5.4 22H2.2l7.3-8.4L1.8 2h6.5l4.4 6.9L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg> X ↗</a><a href="https://www.tiktok.com/@tm_capitalglobal" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.1a3.1 3.1 0 1 1-2.7-3.1V8.6a6.5 6.5 0 1 0 6.1 6.5V8.4a8.1 8.1 0 0 0 4.2 1.2V6.2A4.7 4.7 0 0 1 16.6 2Z"/></svg> TikTok ↗</a><a href="https://t.me/big_tinashe" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.6 4.2-3.3 15.5c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.7 13.2.8 11.7c-1.1-.3-1.1-1.1.2-1.6L20.2 2.7c.9-.3 1.7.2 1.4 1.5Z"/></svg> Telegram ↗</a></div>
+        <div class="footer-links"><a href="#home">Home</a><a href="#trading">TM_Capital</a><a href="#research">Research</a><a href="#tools">Trading Tools</a><a href="#academy">Academy</a><a href="#contact">Contact</a><a href="https://www.instagram.com/tm_capitalglobal/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.7" cy="6.5" r="1.2"/></svg> Instagram ↗</a><a href="https://x.com/big_tinashe" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.5L5.4 22H2.2l7.3-8.4L1.8 2h6.5l4.4 6.9L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg> X ↗</a><a href="https://www.tiktok.com/@tm_capitalglobal" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.1a3.1 3.1 0 1 1-2.7-3.1V8.6a6.5 6.5 0 1 0 6.1 6.5V8.4a8.1 8.1 0 0 0 4.2 1.2V6.2A4.7 4.7 0 0 1 16.6 2Z"/></svg> TikTok ↗</a><a href="https://t.me/big_tinashe" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.6 4.2-3.3 15.5c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.7 13.2.8 11.7c-1.1-.3-1.1-1.1.2-1.6L20.2 2.7c.9-.3 1.7.2 1.4 1.5Z"/></svg> Telegram ↗</a></div>
         <div>© <span id="year"></span> TM_Capital</div>
       </div>
       <p class="disclaimer">Educational content is provided for general information only and is not investment advice, a recommendation to trade, or a promise of results. Trading financial instruments involves risk, including the possible loss of capital. Past performance does not guarantee future results.</p>
@@ -547,9 +652,48 @@
   <script>
     const menu = document.getElementById('menu');
     const nav = document.getElementById('nav');
-    menu.addEventListener('click', () => nav.classList.toggle('open'));
-    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+    menu.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      menu.setAttribute('aria-expanded', String(isOpen));
+      menu.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menu.setAttribute('aria-expanded', 'false');
+      menu.setAttribute('aria-label', 'Open navigation');
+    }));
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Educational calculators: calculations run locally in the visitor's browser.
+    function updatePositionSize() {
+      const balance = Number(document.getElementById('accountBalance').value);
+      const riskPct = Number(document.getElementById('riskPercent').value);
+      const stop = Number(document.getElementById('stopPips').value);
+      const pip = Number(document.getElementById('pipValue').value);
+      const output = document.getElementById('positionResult');
+      if (![balance, riskPct, stop, pip].every(Number.isFinite) || balance <= 0 || riskPct <= 0 || riskPct > 100 || stop <= 0 || pip <= 0) {
+        output.textContent = 'Enter a positive balance, risk percentage (up to 100%), stop distance and pip value.';
+        return;
+      }
+      const cashRisk = balance * riskPct / 100;
+      const lots = cashRisk / (stop * pip);
+      output.innerHTML = 'Estimated cash risk<strong>' + cashRisk.toFixed(2) + '</strong>Estimated position size<strong>' + lots.toFixed(3) + ' lots</strong>';
+    }
+    function updateRiskReward() {
+      const risk = Number(document.getElementById('rrRisk').value);
+      const reward = Number(document.getElementById('rrReward').value);
+      const output = document.getElementById('rrResult');
+      if (!Number.isFinite(risk) || !Number.isFinite(reward) || risk <= 0 || reward < 0) {
+        output.textContent = 'Enter a positive risk distance and a non-negative reward distance.';
+        return;
+      }
+      const ratio = reward / risk;
+      output.innerHTML = 'Potential reward-to-risk<strong>' + ratio.toFixed(2) + ' : 1</strong>' + (ratio >= 2 ? 'Reward distance is at least twice the risk distance.' : 'Compare this ratio with your own tested trading plan.');
+    }
+    ['accountBalance','riskPercent','stopPips','pipValue'].forEach(id => document.getElementById(id).addEventListener('input', updatePositionSize));
+    ['rrRisk','rrReward'].forEach(id => document.getElementById(id).addEventListener('input', updateRiskReward));
+    updatePositionSize();
+    updateRiskReward();
 
     document.querySelectorAll('[data-mentorship]').forEach(link => {
       link.addEventListener('click', () => {
