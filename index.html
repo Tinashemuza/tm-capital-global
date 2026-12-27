@@ -274,6 +274,28 @@
     .no-courses{grid-column:1/-1;padding:25px;text-align:center;border:1px dashed var(--line);border-radius:7px;color:var(--muted)}
     @media(max-width:760px){.academy-tools{grid-template-columns:1fr}.course-filters{justify-content:flex-start}.academy-pathway{grid-template-columns:1fr}}
 
+  
+    /* 4everTRADERS Community */
+    .btn.whatsapp-cta{background:#168b55;border-color:#168b55;color:#fff}
+    .btn.whatsapp-cta:hover{background:#1da765;border-color:#1da765;color:#fff}
+    .community-section{padding:72px 0;background:radial-gradient(ellipse at 82% 35%,rgba(32,150,91,.13),transparent 42%),linear-gradient(120deg,#101713,#0b0d0e);border-top:1px solid rgba(67,197,138,.16);border-bottom:1px solid rgba(67,197,138,.16)}
+    .community-card{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;padding:clamp(24px,4vw,46px);border:1px solid rgba(67,197,138,.28);border-radius:10px;background:rgba(9,14,12,.72);box-shadow:0 18px 55px rgba(0,0,0,.25)}
+    .community-card h2{font-size:clamp(27px,3.4vw,42px);line-height:1.12;margin:8px 0 12px}
+    .community-card h2 span{color:#55d493}
+    .community-card p{color:#c1c8c2;max-width:690px}
+    .community-points{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;margin:20px 0;color:#e5e9e5;font-size:13px}
+    .community-points span:before{content:"✓";color:#55d493;margin-right:8px;font-weight:800}
+    .community-action{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+    .community-action small{color:#aab4ac;font-size:11px}
+    .academy-community{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:24px 0 30px;padding:18px 20px;border:1px solid rgba(67,197,138,.28);border-radius:7px;background:rgba(35,130,80,.08)}
+    .academy-community p{margin:3px 0 0;color:#c5cbc6;font-size:13px}
+    .academy-community strong{color:#eaf7ee}
+    .floating-community{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px;padding:12px 17px;border-radius:999px;background:#168b55;color:#fff;font-size:13px;font-weight:800;box-shadow:0 8px 28px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.2);transition:transform .2s,background .2s}
+    .floating-community:hover{transform:translateY(-3px);background:#1da765}
+    .floating-community svg{width:21px;height:21px;fill:currentColor;flex:0 0 21px}
+    @media(max-width:760px){.community-card{grid-template-columns:1fr}.community-action{align-items:flex-start}.academy-community{align-items:flex-start;flex-direction:column}.floating-community{right:12px;bottom:12px;padding:11px 14px}}
+    @media(max-width:420px){.community-points{grid-template-columns:1fr}.floating-community span{display:none}.floating-community{width:48px;height:48px;justify-content:center;padding:0}}
+
   </style>
 </head>
 <body>
@@ -287,7 +309,7 @@
       <nav id="nav">
         <a href="#home">Home</a><a href="#about">About</a><a href="#trading">TM_Capital</a>
         <a href="#research">Research</a><a href="#tools">Trading Tools</a><a href="#academy">Academy</a>
-        <a href="#mentorship">Mentorship</a><a href="/student-portal.html">Student Portal</a><a href="#resources">Resources</a><a href="#contact">Contact</a>
+        <a href="#mentorship">Mentorship</a><a href="/student-portal.html">Student Portal</a><a href="#resources">Resources</a><a href="#contact">Contact</a><a href="https://chat.whatsapp.com/IvOsFwyZCNF0WI8Yfgadlg?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer" data-community-placement="footer">4everTRADERS Community ↗</a>
       </nav>
       <a class="btn primary" href="/student-portal.html">Student Portal <span>→</span></a>
       <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">☰</button>
@@ -305,6 +327,7 @@
             <a class="btn primary" href="#trading">Explore TM_Capital <span>→</span></a>
             <a class="btn" href="#academy">Discover the Academy</a>
             <a class="btn mentorship-hero" href="#mentorship">Discover Mentorship <span>→</span></a>
+            <a class="btn whatsapp-cta" href="https://chat.whatsapp.com/IvOsFwyZCNF0WI8Yfgadlg?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer" data-community-placement="hero" aria-label="Join the 4everTRADERS Community on WhatsApp">Join Our Community <span aria-hidden="true">↗</span></a>
           </div>
           <div class="trustline"><span>◈ <b>Market insights</b></span><span>◈ <b>Practical education</b></span><span>◈ <b>Risk awareness</b></span></div>
         </div>
@@ -460,6 +483,28 @@
       </div>
     </section>
 
+    <section class="community-section" id="community" aria-labelledby="community-title">
+      <div class="wrap">
+        <div class="community-card">
+          <div>
+            <div class="eyebrow">Connect · Learn · Trade · Grow</div>
+            <h2 id="community-title">Join the <span>4everTRADERS</span> Community</h2>
+            <p>Connect with a growing network of traders, exchange knowledge, discuss market ideas and continue learning alongside the 4everTRADERS community.</p>
+            <div class="community-points">
+              <span>Trading education and shared learning</span>
+              <span>Market discussions and perspectives</span>
+              <span>Technical analysis and price action</span>
+              <span>Trading discipline and risk awareness</span>
+            </div>
+          </div>
+          <div class="community-action">
+            <a class="btn whatsapp-cta" href="https://chat.whatsapp.com/IvOsFwyZCNF0WI8Yfgadlg?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer" data-community-placement="community-section">Join the WhatsApp Community <span aria-hidden="true">↗</span></a>
+            <small>Be part of the conversation. Learn responsibly and respect community guidelines.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="academy" id="academy">
       <div class="wrap">
         <div class="marketplace-intro">
@@ -467,6 +512,10 @@
           <h2 class="academy-market-title">4everTRADERS<br><span>Academy</span></h2>
           <div class="academy-market-slogan">LEARN → TRADE → EARN</div>
           <p>Explore structured trading education, from foundational market knowledge to specialised learning in forex, technical analysis, synthetic indices and risk management.</p>
+        </div>
+        <div class="academy-community">
+          <div><strong>Not ready to enrol yet?</strong><p>Join the 4everTRADERS Community, connect with fellow traders and explore your learning journey.</p></div>
+          <a class="btn whatsapp-cta" href="https://chat.whatsapp.com/IvOsFwyZCNF0WI8Yfgadlg?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer" data-community-placement="academy">Join the Community <span aria-hidden="true">↗</span></a>
         </div>
         <div class="academy-explore-actions" aria-label="Explore trading resources">
           <a class="btn primary" href="#trading-brokers">Explore Trading Brokers <span aria-hidden="true">↗</span></a>
@@ -710,6 +759,11 @@
       <p class="disclaimer">Educational content is provided for general information only and is not investment advice, a recommendation to trade, or a promise of results. Trading financial instruments involves risk, including the possible loss of capital. Past performance does not guarantee future results.</p>
     </div>
   </footer>
+  <a class="floating-community" href="https://chat.whatsapp.com/IvOsFwyZCNF0WI8Yfgadlg?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer" data-community-placement="floating" aria-label="Join the 4everTRADERS Community on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.6L.5 23.5l6-1.6A11.8 11.8 0 0 0 23.5 11.5c0-3-1.1-5.8-3-8ZM12 21a9.5 9.5 0 0 1-4.8-1.3l-.4-.2-3.5.9.9-3.4-.2-.4A9.5 9.5 0 1 1 12 21Zm5.2-7.1c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a7.7 7.7 0 0 1-2.3-1.4 8.5 8.5 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6s-.7-1.6-.9-2.2c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.2 3.2c.2.2 2.1 3.3 5.1 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.5Z"/></svg>
+    <span>Join Our Community</span>
+  </a>
+
   <script>
     const menu = document.getElementById('menu');
     const nav = document.getElementById('nav');
