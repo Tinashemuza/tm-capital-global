@@ -458,6 +458,44 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 /* ===== End layout refinement ===== */
+
+/* Public Academy downloads: compact 4 x 2 module grid */
+.free-download-panel .module-download-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  align-items:stretch;
+}
+.free-download-panel .module-download-grid .resource-link{
+  min-width:0;
+  min-height:88px;
+  padding:12px 13px;
+  align-items:center;
+}
+.free-download-panel .module-download-grid .resource-link span{min-width:0}
+.free-download-panel .module-download-grid .resource-link strong{
+  font-size:13px;
+  line-height:1.35;
+}
+.free-download-panel .module-download-grid .resource-link small{
+  font-size:11px;
+  line-height:1.4;
+  margin-top:5px;
+}
+.free-download-panel .module-download-grid .resource-link>b{
+  flex:0 0 auto;
+  margin-left:4px;
+}
+@media(max-width:900px){
+  .free-download-panel .module-download-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:560px){
+  .free-download-panel .module-download-grid{grid-template-columns:1fr}
+  .free-download-panel .module-download-grid .resource-link{min-height:74px}
+}
+
 </style>
 </head>
 <body>
@@ -709,7 +747,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <div class="eyebrow">Free learning resources</div>
           <h3>Download Academy Study Materials</h3>
           <p>Access the complete Trading Foundations learning series and practical study resources prepared for 4everTRADERS Academy.</p>
-          <div class="resource-links">
+          <div class="resource-links module-download-grid">
             <a class="resource-link" href="/academy-materials/Module_01_introduction_to_financial_markets_UPDATED.pdf" download>
               <span><strong>Module 01 · Introduction to Financial Markets</strong><small>Understand the purpose of financial markets, how they operate and how prices are formed.</small></span>
               <b aria-hidden="true">↓</b>
