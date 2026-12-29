@@ -329,6 +329,137 @@
     .registration-footnote{grid-column:1/-1;color:var(--muted);font-size:11px;margin:0}
     @media(max-width:560px){.registration-panel{padding:20px}.registration-form{grid-template-columns:1fr}.registration-form .full{grid-column:auto}.registration-head h2{font-size:23px}}
 
+  
+/* ===== TM_Capital Global layout refinement ===== */
+:root{--content-width:1240px}
+.wrap{width:min( calc(100% - 48px), var(--content-width));margin-inline:auto}
+header{background:rgba(8,9,11,.94);backdrop-filter:blur(18px)}
+.nav{height:76px;gap:14px}
+.brand{flex:0 0 auto;gap:10px}
+.brand-copy{font-size:14px;line-height:1.15;white-space:nowrap}
+.brand-copy small{font-size:8px;letter-spacing:.19em;margin-top:4px}
+nav{gap:clamp(8px,1.05vw,15px);font-size:11.5px;white-space:nowrap}
+nav a{transition:color .18s ease}
+.nav>.btn{padding:10px 14px;font-size:12px;white-space:nowrap}
+.menu{flex:0 0 auto}
+section{padding:78px 0;scroll-margin-top:84px}
+.section-head{max-width:760px;margin-bottom:30px}
+.section-head h2{max-width:760px}
+.hero{padding:94px 0 82px}
+.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:clamp(28px,5vw,64px)}
+.hero h1{max-width:720px;font-size:clamp(44px,5.4vw,72px)}
+.hero .lead{max-width:620px;line-height:1.75}
+.hero-actions{gap:10px}
+.hero-actions .btn{min-height:46px}
+.visual{border-radius:14px}
+.logo-frame{max-width:100%}
+.split{gap:18px}
+.division{min-height:250px;padding:30px;border-radius:10px}
+.corporate-pillars{gap:12px;margin-top:18px}
+.pillar{border-radius:8px;padding:18px}
+.mentorship-banner{border-radius:10px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{min-height:178px;padding:23px;border-radius:9px}
+.card h3{font-size:18px}
+.card p{font-size:13.5px;line-height:1.65}
+.marketplace-intro{max-width:800px;margin-bottom:24px}
+.academy-market-title{line-height:.98}
+.academy-community{border-radius:10px}
+.academy-explore-actions{gap:10px;margin:20px 0}
+.resource-panels{gap:14px}
+.resource-panel{padding:21px;border-radius:9px}
+.resource-link{min-height:56px}
+.marketplace-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.market-card{min-height:270px;padding:22px;border-radius:9px}
+.market-card h3{font-size:20px;line-height:1.25}
+.marketplace-note{max-width:900px}
+.mentorship-section .section-head{margin-bottom:30px}
+.mentorship-grid{gap:16px}
+.mentor-card{padding:26px 23px;border-radius:10px}
+.founder-grid{gap:34px;align-items:center}
+.founder-photo-wrap{border-radius:12px;overflow:hidden}
+.phase-section .section-head{margin-bottom:28px}
+.tools-grid{gap:14px}
+.tool-card{border-radius:9px}
+.contact-grid{gap:36px}
+.social-connect{border-radius:10px}
+form{gap:14px}
+input,select,textarea{border-radius:6px}
+footer{padding-block:26px}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--gold2);outline-offset:3px
+}
+.card,.market-card,.mentor-card,.division,.resource-panel,.tool-card,.pillar{
+  transition:transform .2s ease,border-color .2s ease,background-color .2s ease,box-shadow .2s ease
+}
+.card:hover,.market-card:hover,.mentor-card:hover,.division:hover,.tool-card:hover{
+  box-shadow:0 14px 34px rgba(0,0,0,.22)
+}
+@media(max-width:1180px){
+  .wrap{width:min(calc(100% - 40px),var(--content-width))}
+  .nav{gap:12px}
+  nav{gap:9px;font-size:10.5px}
+  .brand-copy{font-size:12px}
+  .brand-copy small{font-size:7px}
+  .nav>.btn{padding:9px 11px;font-size:11px}
+}
+@media(max-width:1050px){
+  nav{display:none;position:absolute;top:76px;left:0;right:0;max-height:calc(100vh - 76px);overflow-y:auto;
+    background:rgba(10,12,15,.98);padding:18px max(24px,calc((100vw - var(--content-width))/2));
+    flex-direction:column;align-items:stretch;gap:0;border-bottom:1px solid var(--line)}
+  nav.open{display:flex}
+  nav a{padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.055);font-size:14px}
+  .menu{display:block}
+  .nav>.btn{display:none}
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);gap:28px}
+  .marketplace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  section{padding:62px 0}
+  .hero{padding:64px 0 58px}
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero h1{font-size:clamp(42px,9vw,60px)}
+  .visual{min-height:290px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split,.resource-panels,.contact-grid{grid-template-columns:1fr}
+  .corporate-pillars{grid-template-columns:1fr}
+  .mentorship-grid{grid-template-columns:1fr}
+  .founder-grid{grid-template-columns:1fr}
+  .marketplace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+  .wrap{width:min(calc(100% - 30px),var(--content-width))}
+  section{padding:54px 0}
+  .nav{height:68px}
+  nav{top:68px;max-height:calc(100vh - 68px)}
+  .brandmark{width:35px;height:35px}
+  .brand-copy{font-size:12px}
+  .brand-copy small{font-size:7px;letter-spacing:.15em}
+  .hero{padding:56px 0 48px}
+  .hero h1{font-size:42px}
+  .hero .lead{font-size:15px}
+  .hero-actions{display:grid;grid-template-columns:1fr}
+  .hero-actions .btn{width:100%}
+  .trustline{gap:10px 16px;margin-top:24px;font-size:11px}
+  .visual{min-height:250px}
+  .cards,.marketplace-grid,.tools-grid,.steps{grid-template-columns:1fr}
+  .card{min-height:0;padding:20px}
+  .division{min-height:0;padding:24px}
+  .mentor-card{padding:23px 20px}
+  .academy-explore-actions{display:grid;grid-template-columns:1fr}
+  .academy-explore-actions .btn{width:100%}
+  .resource-panel{padding:17px}
+  .market-card{min-height:0;padding:20px}
+  .section-head{margin-bottom:24px}
+  .section-head h2{font-size:clamp(28px,8vw,36px)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+/* ===== End layout refinement ===== */
+
   </style>
 </head>
 <body>
@@ -576,47 +707,7 @@
             </div>
           </div>
         </div>
-        <div class="resource-panel free-download-panel" id="free-academy-materials" style="margin:0 0 28px">
-          <div class="eyebrow">Free learning resources</div>
-          <h3>Download Academy Study Materials</h3>
-          <p>Access the complete Trading Foundations learning series and practical study resources prepared for 4everTRADERS Academy.</p>
-          <div class="resource-links">
-            <a class="resource-link" href="/academy-materials/Module_01_introduction_to_financial_markets_UPDATED.pdf" download>
-              <span><strong>Module 01 · Introduction to Financial Markets</strong><small>Understand the purpose of financial markets, how they operate and how prices are formed.</small></span>
-              <b aria-hidden="true">↓</b>
-            </a>
-            <a class="resource-link" href="/academy-materials/Module_02_major_players_in_financial_markets_UPDATED.pdf" download>
-              <span><strong>Module 02 · Major Players in Financial Markets</strong><small>Explore central banks, banks, institutional investors, corporations, brokers and retail traders.</small></span>
-              <b aria-hidden="true">↓</b>
-            </a>
-            <a class="resource-link" href="/academy-materials/Module_03_understanding_trading_brokers_UPDATED.pdf" download>
-              <span><strong>Module 03 · Understanding Trading Brokers</strong><small>Learn about broker services, execution, spreads, commissions, leverage and due diligence.</small></span>
-              <b aria-hidden="true">↓</b>
-            </a>
-            <a class="resource-link" href="/academy-materials/Module_04_introduction_to_trading_instruments_UPDATED.pdf" download>
-              <span><strong>Module 04 · Introduction to Trading Instruments</strong><small>Discover forex, commodities, shares, indices and provider-created synthetic products.</small></span>
-              <b aria-hidden="true">↓</b>
-            </a>
-            <a class="resource-link" href="/academy-materials/Module_05_understanding_trading_platforms_UPDATED.pdf" download>
-              <span><strong>Module 05 · Understanding Trading Platforms</strong><small>Get familiar with MetaTrader 4, MetaTrader 5, TradingView, charts and timeframes.</small></span>
-              <b aria-hidden="true">↓</b>
-            </a>
-            <a class="resource-link" href="/academy-materials/Module_06_understanding_trading_orders_UPDATED.pdf" download>
-              <span><strong>Module 06 · Understanding Trading Orders</strong><small>Understand market orders, limit orders, stop-entry orders and execution conditions.</small></span>
-              <b aria-hidden="true">↓</b>
-            </a>
-            <a class="resource-link" href="/academy-materials/Module_07_stop_loss_and_take_profit_UPDATED.pdf" download>
-              <span><strong>Module 07 · Stop Loss and Take Profit</strong><small>Learn how planned exits work, calculate risk-to-reward and understand execution limitations.</small></span>
-              <b aria-hidden="true">↓</b>
-            </a>
-            <a class="resource-link" href="/academy-materials/Module_08_introduction_to_trading_risk_UPDATED.pdf" download>
-              <span><strong>Module 08 · Introduction to Trading Risk</strong><small>Explore position sizing, leverage, margin, drawdown and responsible trading practices.</small></span>
-              <b aria-hidden="true">↓</b>
-            </a>
-          </div>
-          <p class="resource-note" style="margin-top:12px;font-size:12px;color:var(--muted)">Each module is a separate PDF. Download and study at your own pace.</p>
-        </div>
-        </div>
+
         <div class="academy-pathway" aria-label="Academy learning pathway">
           <div class="pathway-step"><b>01 · LEARN</b><strong>Build your foundation</strong><p>Start with market terminology, trading mechanics and responsible participation.</p></div>
           <div class="pathway-step"><b>02 · PRACTISE</b><strong>Develop a process</strong><p>Study chart behaviour, test ideas and document decisions in a trading journal.</p></div>
