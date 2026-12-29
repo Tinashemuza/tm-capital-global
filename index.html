@@ -265,6 +265,20 @@
     .course-card-actions .btn{flex:1 1 180px}
     .course-status{display:inline-flex;align-items:center;gap:7px;color:var(--gold2);font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;margin-top:12px}
     .course-status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+    .course-price{margin:2px 0 4px;color:var(--gold2);font-size:25px;font-weight:800;letter-spacing:-.03em}
+    .course-price small{font-size:11px;color:var(--muted);font-weight:650;letter-spacing:.04em}
+    .course-access-note{font-size:11px;color:var(--muted);margin:0 0 10px}
+    .academy-bundles{margin:34px 0 0;padding:25px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,rgba(217,164,65,.08),rgba(255,255,255,.015))}
+    .academy-bundles h3{margin:0 0 8px;font-size:22px}
+    .academy-bundles-intro{margin:0 0 20px;color:var(--muted);font-size:13px}
+    .bundle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .bundle-card{padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:6px;background:rgba(10,12,15,.55)}
+    .bundle-card h4{margin:0 0 8px;font-size:15px}
+    .bundle-card p{min-height:42px;margin:0 0 12px;color:var(--muted);font-size:12px}
+    .bundle-price{margin:0 0 12px;color:var(--gold2);font-size:23px;font-weight:800}
+    .bundle-price del{margin-left:7px;color:var(--muted);font-size:12px;font-weight:500}
+    .bundle-card .btn{width:100%;text-align:center}
+    @media(max-width:760px){.bundle-grid{grid-template-columns:1fr}.bundle-card p{min-height:0}.academy-bundles{padding:18px}}
     .marketplace-note{padding:16px 18px;background:rgba(217,164,65,.07);border:1px solid var(--line);border-radius:6px;color:#d8d4ca;font-size:13px}
     .academy-pathway{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
     .pathway-step{padding:18px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025);border-radius:7px}
@@ -608,6 +622,7 @@
             <p class="course-outcome">Understand essential market concepts, order types, currency pairs and foundational risk principles.</p>
             <div class="course-meta">Beginner · Introductory learning</div>
             <div class="course-status">Free learning access</div>
+            <p class="course-access-note">Free access through the Student Portal.</p>
             <a class="btn primary" href="/student-portal.html">Access free course →</a>
           </article>
           <article class="market-card" data-course-category="forex" data-course-title="advanced forex trading">
@@ -615,8 +630,10 @@
             <h3>Advanced Forex Trading</h3>
             <p>Explore advanced forex analysis, trading strategies and execution principles.</p>
             <p class="course-outcome">Explore forex market structure, analysis frameworks, strategy development and trade execution concepts.</p>
-            <div class="course-meta">Intermediate · Premium course</div>
-            <div class="course-status">Premium course · access via Student Portal</div>
+            <div class="course-price">$35 <small>USD</small></div>
+            <div class="course-meta">Premium course · one-time payment</div>
+            <p class="course-access-note">Lifetime access after payment verification</p>
+            <div class="course-status">Enrolment after payment approval</div>
             <button class="btn" type="button" data-course-enrol>Apply / Register →</button>
           </article>
           <article class="market-card" data-course-category="technical" data-course-title="technical analysis masterclass">
@@ -624,8 +641,10 @@
             <h3>Technical Analysis Masterclass</h3>
             <p>Study chart patterns, indicators and market structure as part of a structured analysis process.</p>
             <p class="course-outcome">Develop a repeatable approach to chart reading, trends, price patterns and technical context.</p>
-            <div class="course-meta">Intermediate · Premium course</div>
-            <div class="course-status">Premium course · access via Student Portal</div>
+            <div class="course-price">$30 <small>USD</small></div>
+            <div class="course-meta">Premium course · one-time payment</div>
+            <p class="course-access-note">Lifetime access after payment verification</p>
+            <div class="course-status">Enrolment after payment approval</div>
             <button class="btn" type="button" data-course-enrol>Apply / Register →</button>
           </article>
           <article class="market-card" data-course-category="synthetic" data-course-title="synthetic indices trading">
@@ -633,8 +652,10 @@
             <h3>Synthetic Indices Trading</h3>
             <p>Learn about synthetic indices behaviour, strategy development and risk considerations.</p>
             <p class="course-outcome">Study synthetic-market characteristics, strategy testing and the importance of risk controls.</p>
-            <div class="course-meta">Specialised · Premium course</div>
-            <div class="course-status">Premium course · access via Student Portal</div>
+            <div class="course-price">$35 <small>USD</small></div>
+            <div class="course-meta">Premium course · one-time payment</div>
+            <p class="course-access-note">Lifetime access after payment verification</p>
+            <div class="course-status">Enrolment after payment approval</div>
             <button class="btn" type="button" data-course-enrol>Apply / Register →</button>
           </article>
           <article class="market-card" data-course-category="risk" data-course-title="risk management masterclass">
@@ -642,8 +663,10 @@
             <h3>Risk Management Masterclass</h3>
             <p>Understand position sizing, exposure, drawdown and capital-preservation principles.</p>
             <p class="course-outcome">Practise thinking about position sizing, exposure, drawdown and capital preservation.</p>
-            <div class="course-meta">All levels · Premium course</div>
-            <div class="course-status">Premium course · access via Student Portal</div>
+            <div class="course-price">$25 <small>USD</small></div>
+            <div class="course-meta">Premium course · one-time payment</div>
+            <p class="course-access-note">Lifetime access after payment verification</p>
+            <div class="course-status">Enrolment after payment approval</div>
             <button class="btn" type="button" data-course-enrol>Apply / Register →</button>
           </article>
           <article class="market-card" data-course-category="risk" data-course-title="trading psychology">
@@ -651,8 +674,10 @@
             <h3>Trading Psychology</h3>
             <p>Develop greater awareness of discipline, emotional control and decision-making in trading.</p>
             <p class="course-outcome">Build awareness of trading habits, emotional discipline, journaling and decision review.</p>
-            <div class="course-meta">All levels · Premium course</div>
-            <div class="course-status">Premium course · access via Student Portal</div>
+            <div class="course-price">$20 <small>USD</small></div>
+            <div class="course-meta">Premium course · one-time payment</div>
+            <p class="course-access-note">Lifetime access after payment verification</p>
+            <div class="course-status">Enrolment after payment approval</div>
             <button class="btn" type="button" data-course-enrol>Apply / Register →</button>
           </article>
           <article class="market-card" data-course-category="synthetic" data-course-title="boom 100 index strategy masterclass">
@@ -660,12 +685,40 @@
             <h3>Boom 100 Index Strategy Masterclass</h3>
             <p>Explore Boom 100 Index behaviour, strategy concepts and risk-control considerations.</p>
             <p class="course-outcome">Explore Boom 100 Index behaviour, strategy concepts and risk-control considerations.</p>
-            <div class="course-meta">Specialised · Premium course</div>
-            <div class="course-status">Premium course · access via Student Portal</div>
+            <div class="course-price">$40 <small>USD</small></div>
+            <div class="course-meta">Premium course · one-time payment</div>
+            <p class="course-access-note">Lifetime access after payment verification</p>
+            <div class="course-status">Enrolment after payment approval</div>
             <button class="btn" type="button" data-course-enrol>Apply / Register →</button>
           </article>
         </div>
-        <p class="marketplace-note">Register your interest in a premium course online. The Academy will send payment instructions privately after your application is received. Course access is activated only after payment has been manually verified and your enrolment approved. Online card checkout is not currently available.</p>
+        <section class="academy-bundles" aria-labelledby="bundleHeading">
+          <div class="eyebrow">Save with a learning bundle</div>
+          <h3 id="bundleHeading">Academy Course Bundles</h3>
+          <p class="academy-bundles-intro">Choose a focused learning pathway or access all six premium courses at a discounted one-time price. Bundle applications are handled by the Academy team.</p>
+          <div class="bundle-grid">
+            <article class="bundle-card">
+              <h4>Forex Trader Bundle</h4>
+              <p>Advanced Forex Trading + Technical Analysis Masterclass</p>
+              <div class="bundle-price">$55 <small>USD</small><del>$65</del></div>
+              <a class="btn" href="#contact" data-bundle-enquiry="Forex Trader Bundle">Enquire about bundle →</a>
+            </article>
+            <article class="bundle-card">
+              <h4>Synthetic Trader Bundle</h4>
+              <p>Synthetic Indices Trading + Boom 100 Index Strategy Masterclass</p>
+              <div class="bundle-price">$60 <small>USD</small><del>$75</del></div>
+              <a class="btn" href="#contact" data-bundle-enquiry="Synthetic Trader Bundle">Enquire about bundle →</a>
+            </article>
+            <article class="bundle-card">
+              <h4>Professional Trader Bundle</h4>
+              <p>All six premium Academy courses in one learning package.</p>
+              <div class="bundle-price">$129 <small>USD</small><del>$185</del></div>
+              <a class="btn primary" href="#contact" data-bundle-enquiry="Professional Trader Bundle">Enquire about bundle →</a>
+            </article>
+          </div>
+          <p class="course-access-note" style="margin:16px 0 0">Bundle savings are based on the listed individual course prices. Each purchase is a one-time payment and includes lifetime access to the purchased course materials, subject to the Academy's terms and continued platform availability.</p>
+        </section>
+        <p class="marketplace-note">Premium course and bundle prices are shown in USD and are payable once. The Academy will send EcoCash or bank-transfer instructions privately after receiving your application or enquiry. Do not make payment before receiving official instructions. Course access is activated after payment has been manually verified and enrolment approved. Lifetime access applies to purchased course materials, subject to the Academy's terms and continued platform availability. Online card checkout is not currently available.</p>
       </div>
     </section>
     <section id="mentorship" class="mentorship-section">
@@ -783,9 +836,9 @@
         <label>Country<input name="country" autocomplete="country-name" maxlength="80" required></label>
         <label>Trading experience<select name="experience_level" required><option value="">Select level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
         <label>Preferred payment method<select name="payment_method" required><option value="">Select method</option><option value="EcoCash">EcoCash</option><option value="Bank Transfer">Bank Transfer</option></select></label>
-        <label class="registration-consent full"><input type="checkbox" name="terms_accepted" required><span>I confirm that the information provided is accurate and agree that the Academy may contact me about this application. I understand that registration does not guarantee enrolment or immediate course access.</span></label>
+        <label class="registration-consent full"><input type="checkbox" name="terms_accepted" required><span>I confirm that the information provided is accurate and agree that the Academy may contact me about this application. I understand that registration does not guarantee enrolment or immediate course access, and that access is granted after payment verification and approval.</span></label>
         <div id="registrationStatus" class="registration-status" role="status" aria-live="polite"></div>
-        <p class="registration-footnote">Do not send money until you receive the Academy's official payment instructions. Payment details are not displayed publicly.</p>
+        <p class="registration-footnote">Course fees are one-time payments. Do not send money until you receive the Academy's official payment instructions. Payment details are not displayed publicly.</p>
         <button class="btn primary full" id="registrationSubmit" type="submit">Submit course application →</button>
       </form>
     </div>
@@ -932,6 +985,14 @@
       button.addEventListener('click', () => {
         const card = button.closest('.market-card');
         openRegistration(card?.querySelector('h3')?.textContent.trim() || 'Academy course');
+      });
+    });
+    document.querySelectorAll('[data-bundle-enquiry]').forEach(link => {
+      link.addEventListener('click', () => {
+        const message = document.querySelector('#contactForm textarea[name="message"]');
+        const interest = document.querySelector('#contactForm select[name="interest"]');
+        if (interest) interest.value = 'Trading education';
+        if (message) message.value = `I would like more information about the ${link.dataset.bundleEnquiry}, including payment and enrolment details.`;
       });
     });
     document.getElementById('registrationClose').addEventListener('click',closeRegistration);
